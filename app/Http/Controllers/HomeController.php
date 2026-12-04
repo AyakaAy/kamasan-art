@@ -31,15 +31,15 @@ class HomeController extends Controller
 
         // Pengolahan data dari site.php & about.php
         $brandName = ucwords(strtolower($siteData['brand'] ?? 'Made Kamasan'));
-        $whatsappRaw = $siteData['contact']['whatsapp'] ?? '08xxxxxxxxxx';
+        $whatsappRaw = $siteData['contact']['whatsapp'] ?? '082147399631';
         $instagram = $siteData['contact']['instagram'] ?? '@madekamasan_';
         $fullAddress = $siteData['location']['gmap'] ?? 'Jl. Pande Mas, Kamasan, Kec. Klungkung, Kabupaten Klungkung, Bali 80716';
 
         // Format nomor WhatsApp (+62 ...) & URL wa.me
         $cleanWa = preg_replace('/[^0-9]/', '', $whatsappRaw);
         if (str_starts_with($cleanWa, '0')) {
-            $formattedWhatsapp = '+62 ' . substr($cleanWa, 1);
-            $waNumber = '62' . substr($cleanWa, 1);
+            $formattedWhatsapp = '+62 821-4739-9631' . substr($cleanWa, 1);
+            $waNumber = '082147399631' . substr($cleanWa, 1);
         } else {
             $formattedWhatsapp = $whatsappRaw;
             $waNumber = $cleanWa;

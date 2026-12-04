@@ -37,9 +37,11 @@
         ? route('products.index')
         : url('/products');
 
-    $waNumber = '6281238904411';
-    $waText = urlencode('Halo KAMASAN ART, saya ingin menanyakan detail & pemesanan karya: ' . ($product['name'] ?? 'Karya Kamasan Art'));
-    $waUrl = "https://wa.me/{$waNumber}?text={$waText}";
+    // Tujuan tombol pemesanan: halaman form (dikerjakan teman tim).
+    // Route::has() mencegah error "Route not defined" selama route form belum dibuat.
+    $orderUrl = \Illuminate\Support\Facades\Route::has('orders.create')
+        ? route('orders.create', ['product' => $product['slug'] ?? ''])
+        : '#';
 @endphp
 
 <!DOCTYPE html>
@@ -130,12 +132,17 @@
                     </div>
 
                     <div class="d-grid gap-2">
-                        <a href="{{ $waUrl }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
+                        @if ($isOutOfStock)
+                         {{-- Stok habis: pesanan tidak bisa diajukan --}}
+                         <button type="button" class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase" disabled></button>
+                          Stok Habis
+                          </button>
+                        @else
+                        <a href="{{ $orderUrl }}"
                            class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase">
-                            {{ $isPreOrder ? 'Konsultasi Pre-Order via WhatsApp' : ($isOutOfStock ? 'Tanyakan Karya Serupa via WhatsApp' : 'Pesan / Tanya Karya via WhatsApp') }}
+                            {{ $isPreOrder ? 'Ajukan Pre-Order' : 'Pesan Karya Ini' }}
                         </a>
+                        @endif
                         <a href="{{ $catalogUrl }}" class="btn kamasan-btn-secondary py-2">
                             Jelajahi Karya Lainnya
                         </a>

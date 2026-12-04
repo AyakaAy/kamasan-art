@@ -36,7 +36,5 @@
                     'Tahapan 3'=> 'PEWARNAAN',
                     'image 3' => 'assets/images/process/pewarnaan.webp',
                     ],
-
-
     
     ];
