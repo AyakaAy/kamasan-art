@@ -8,6 +8,7 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css',
                 'resources/css/products/kamasan-products.css',
+                'resources/css/home/about.css',
                 'resources/js/app.js',],
             refresh: true,
             fonts: [

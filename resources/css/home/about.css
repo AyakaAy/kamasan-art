@@ -85,15 +85,77 @@
     margin-inline: auto;
 }
 
-/* Penanda data placeholder, dibuat mencolok agar tidak lupa diganti */
-.about-draft {
-    display: inline-block;
-    margin-top: 0.5rem;
-    padding: 0.15rem 0.6rem;
-    border: 1px dashed var(--about-gold);
-    color: var(--about-gold);
-    font-size: 0.75rem;
-    border-radius: 999px;
+/* ---------- Siluet produk di latar hero ---------- */
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.about-hero {
+    --about-sil-opacity: 0.16;   /* ubah di sini untuk lebih samar/jelas */
+}
+
+.about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--about-silhouette, none) center 40% / cover no-repeat;
+    filter: grayscale(1) invert(1) sepia(1) saturate(1.3);
+    mix-blend-mode: screen;
+    opacity: var(--about-sil-opacity);
+    -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 45%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 90% at 50% 45%, #000 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+
+    animation:
+        about-sil-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        about-sil-drift 26s ease-in-out 1.2s infinite alternate;
+}
+
+/* Kilau emas saat halaman dibuka */
+.about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 40%, rgba(221, 185, 111, 0.28), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: about-glow 2.6s ease-out 0.2s both;
+}
+
+@keyframes about-sil-in {
+    from { opacity: 0; transform: scale(0.43); }
+    to   { opacity: var(--about-sil-opacity); transform: scale(1); }
+}
+
+@keyframes about-glow {
+    0%   { opacity: 0; }
+    35%  { opacity: 1; }
+    100% { opacity: 0.35; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+    .about-hero::after,
+    
+    .about-hero::before {
+        animation: none;
+    }
+}
+
+.about-hero .about-container {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    .about-hero::after {
+        width: 100%;
+        right: 0;
+        opacity: 0.14;
+    }
 }
 
 /* ---------- Placeholder gambar ---------- */
