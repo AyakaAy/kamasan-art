@@ -11,10 +11,25 @@ class HomeController extends Controller
         return view('home');
     }
 
-    public function about()
-    {
-        return view('about');
-    }
+public function about()
+{
+    $siteFile = resource_path('data/site.php');
+    $aboutFile = resource_path('data/about.php');
+
+    $site = file_exists($siteFile) ? require $siteFile : [];
+    $about = file_exists($aboutFile) ? require $aboutFile : [];
+
+    return view('about', [
+        'site' => $site,
+        'about' => $about,
+        'aboutName' => $about['display_name'] ?? 'Made Kamasan',
+        'owner' => $about['owner'] ?? [],
+        'values' => $about['values'] ?? [],
+        'bg' => $about['backgrounds'] ?? [],
+        'address' => $site['location']['address'] ?? $site['address'] ?? '',
+        'instagram' => $site['contact']['instagram'] ?? '@madekamasan_',
+    ]);
+}
 
     public function gallery()
     {
