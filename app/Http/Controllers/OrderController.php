@@ -17,7 +17,7 @@ class OrderController extends Controller
             ? require resource_path('data/products.php')
             : [];
 
-        foreach ($products as $item) {
+        foreach (($products['products'] ?? []) as $item) {
             if (($item['slug'] ?? '') === $slug) {
                 return $item;
             }
@@ -56,11 +56,31 @@ class OrderController extends Controller
         $isReadyStock = ($product['order_type'] ?? 'ready_stock') === 'ready_stock';
 
         $validated = $request->validate([
+            'province' => [
+    Rule::requiredIf(fn () => in_array(
+        $request->input('preferred_delivery_method'),
+        ['courier', 'studio_delivery'],
+        true
+    )),
+    'nullable',
+    'string',
+],
+
+            'province_name' => ['nullable', 'string', 'max:100'],
+
+            'regency' => ['nullable', 'string'],
+            'regency_name' => ['nullable', 'string', 'max:100'],
+
+            'district' => ['nullable', 'string'],
+            'district_name' => ['nullable', 'string', 'max:100'],
+
+            'village' => ['nullable', 'string'],
+            'village_name' => ['nullable', 'string', 'max:100'],
             'buyer_name' => ['required', 'string', 'max:120'],
             'buyer_whatsapp' => ['required', 'string', 'regex:/^[0-9+\-\s()]{8,22}$/'],
             'quantity' => ['required', 'integer', 'min:1'],
             'preferred_delivery_method' => ['required', Rule::in(['pickup', 'courier', 'studio_delivery'])],
-            'delivery_city' => ['nullable', 'string', 'max:100'],
+          
             'address' => [
                 Rule::requiredIf(fn () => in_array($request->input('preferred_delivery_method'), ['courier', 'studio_delivery'], true)),
                 'nullable',
@@ -171,7 +191,15 @@ class OrderController extends Controller
             $studioTitle = 'Tahap 2 dari 6: Kesepakatan Harga Final & Estimasi via WhatsApp';
             $studioDesc = 'Formulir Pre-Order telah diterima. Kurator studio akan mendiskusikan spesifikasi, estimasi waktu pengerjaan, dan harga final sebelum pembayaran DP 50%.';
         }
-
+            $deliveryArea = $validated['preferred_delivery_method'] === 'pickup'
+                ? 'Studio Made Kamasan, Klungkung'
+                : implode(', ', array_filter([
+                    $validated['village_name'] ?? null,
+                    $validated['district_name'] ?? null,
+                    $validated['regency_name'] ?? null,
+                    $validated['province_name'] ?? null,
+                ]));
+                
         // Simpan ke session agar bisa langsung dilacak di /lacak-pesanan tanpa database
         $sessionOrders = session('kamasan_orders', []);
         $sessionOrders[$trackingCode] = [
@@ -179,15 +207,13 @@ class OrderController extends Controller
             'product_slug' => $product['slug'],
             'product_name' => $product['name'],
             'product_category' => $product['category'] ?? 'Karya Kamasan',
-            'product_dimensions' => $product['dimensions'] ?? null,
+            'product_dimensions' => $product['size'] ?? $product['dimensions'] ?? null,
             'product_image' => $product['image'] ?? 'assets/images/products/bima-swarga.jpg',
             'order_type' => $isReadyStock ? 'ready_stock' : 'pre_order',
             'quantity' => $quantity,
             'buyer_name' => $validated['buyer_name'],
             'delivery_method' => $validated['preferred_delivery_method'],
-            'delivery_area' => $validated['preferred_delivery_method'] === 'pickup'
-                ? 'Studio Made Kamasan, Klungkung'
-                : ($validated['delivery_city'] ?: 'Area Pengiriman Terverifikasi'),
+            'delivery_area' => $deliveryArea,
             'created_at' => now()->translatedFormat('d F Y'),
             'agreed_estimate' => $isReadyStock ? 'Siap Dikemas Setelah Pelunasan 100%' : 'Menunggu Kesepakatan via WA',
             'order_status' => 'pending_confirmation',

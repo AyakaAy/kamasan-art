@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\OrderController;
+use Illuminate\Support\Facades\Http;
 
 // Halaman Informasi Publik (HomeController)
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -44,6 +46,40 @@ Route::get('/products', function () {
 Route::get('/products/{slug}', function (string $slug) {
     return view('products.show', ['slug' => $slug]);
 })->name('products.show');
+
+// Pemesanan
+Route::get('/orders/{slug}', [OrderController::class, 'create'])
+    ->name('orders.create');
+
+Route::post('/orders/{slug}', [OrderController::class, 'store'])
+    ->name('orders.store');
+
+Route::get('/orders/success/{trackingCode}', [OrderController::class, 'success'])
+    ->name('orders.success');
+
+// provinsi, kota, kecamatan, desa
+Route::get('/api/wilayah/{level}/{id?}', function ($level, $id = null) {
+    $baseUrl = 'https://wilayah.web.id/api';
+
+    $url = match ($level) {
+        'provinces' => "$baseUrl/provinces",
+        'regencies' => "$baseUrl/regencies/$id",
+        'districts' => "$baseUrl/districts/$id",
+        'villages' => "$baseUrl/villages/$id",
+        default => null,
+    };
+
+    if (!$url) {
+        return response()->json(['message' => 'Wilayah tidak ditemukan'], 404);
+    }
+
+    $response = Http::timeout(15)->get($url, [
+        'limit' => 1000,
+        'page' => 1,
+    ]);
+
+    return response()->json($response->json(), $response->status());
+});
 
 // form login admin
 Route::get('/admin/login', function () {
