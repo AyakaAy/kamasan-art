@@ -24,7 +24,9 @@
     </main>
 
     {{-- Footer Publik --}}
-    @include('layouts.footer')
+    @if (!request()->routeIs('orders.*'))
+        @include('layouts.footer')
+    @endif
 
     @stack('scripts')
 </body>
