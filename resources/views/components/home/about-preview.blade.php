@@ -1,42 +1,63 @@
-<section class="about-section py-20 bg-[#171513] text-[#d5ccbf] relative border-t border-[rgba(221,185,111,0.22)]">
-    <div class="about-container max-w-[1180px] mx-auto px-5">
-        <div class="about-split grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {{-- Left: Text content --}}
+<section class="km-home-sans py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-                <span class="about-eyebrow text-[#ddb96f] text-xs font-bold tracking-[0.16em] uppercase block mb-3">
-                    WARISAN TURUN-TEMURUN
+                <span class="inline-flex items-center gap-2 text-[#F5C767] text-[11px] font-semibold tracking-[0.2em] uppercase">
+                    <span class="w-8 h-px bg-[#F5C767]/60"></span> Warisan Turun-Temurun
                 </span>
-                <h2 class="about-title font-serif text-3xl lg:text-4xl font-bold text-[#e9e1dd] mb-6 leading-tight">
+                <h2 class="km-home-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.2] text-stone-100 mt-5">
                     Menjaga Kemurnian Seni Lukis Klasik di Jantung Desa Kamasan
                 </h2>
-                <p class="about-text text-[#d5ccbf] mb-4 text-base leading-relaxed">
-                    Desa Kamasan di Klungkung, Bali, dikenal sebagai pusat penciptaan seni rupa klasik wayang Bali sejak masa Kerajaan Gelgel. Di atelier kami, setiap goresan menceritakan epos luhur Ramayana dan Mahabharata dengan pakem tradisional yang tidak lekang oleh waktu.
-                </p>
-                <p class="about-text text-[#a69a84] mb-8 text-sm leading-relaxed">
-                    Kami mempertahankan proses otentik: mulai dari pembuatan kanvas kain tradisional berkanji beras, peracikan pigmen warna alami dari batu dan tanah, hingga penggunaan kuas bulu bambu buatan tangan sendiri.
+                <p class="text-stone-400 text-base leading-relaxed mt-5">
+                    Sejak masa Kerajaan Gelgel, Desa Kamasan di Klungkung menjadi sentra para pelukis wayang Bali. Di atelier kami, epos Ramayana dan Mahabharata dilukis dengan pakem tradisional yang diwariskan dari generasi ke generasi.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-6 pt-2">
-                    <a href="{{ route('about') }}" class="about-btn km-btn-gold inline-flex items-center gap-2 bg-[#ddb96f] hover:bg-[#ebd091] text-[#171513] font-bold text-sm px-6 py-3.5 rounded-xl transition-all duration-200">
-                        Baca Kisah Warisan Kami &rarr;
-                    </a>
-                    <div class="flex items-center gap-3 text-sm text-[#a69a84]">
-                        <span class="text-xl font-serif text-[#ddb96f]">3+</span> Generasi Seniman Maestro
-                    </div>
-                </div>
+                <ul class="mt-8 space-y-5">
+                    <li class="flex gap-4">
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#1a1511] text-[#F5C767]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.4 12 21 12 21Z"/></svg>
+                        </span>
+                        <span>
+                            <strong class="block text-sm font-semibold text-stone-200">Pakem Gelgel yang Sakral</strong>
+                            <span class="mt-1 block text-sm leading-relaxed text-stone-400">Ikonografi wayang mengikuti pakem klasik Bali tanpa penyimpangan bentuk dan karakter.</span>
+                        </span>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#1a1511] text-[#F5C767]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c3.5 4.2 6 7.3 6 10.2A6 6 0 0 1 6 13.2C6 10.3 8.5 7.2 12 3Z"/></svg>
+                        </span>
+                        <span>
+                            <strong class="block text-sm font-semibold text-stone-200">Pewarna Alami Buatan Tangan</strong>
+                            <span class="mt-1 block text-sm leading-relaxed text-stone-400">Pigmen dari batu, tanah, dan tumbuhan Bali yang diramu dan ditumbuk secara tradisional.</span>
+                        </span>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#1a1511] text-[#F5C767]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 0 1.6 3.4a1 1 0 0 0 1.4.5l1.1-.6-1-3m-3.1-.3-1 3.3a1 1 0 0 1-1.4.5l-1.1-.6 1-3"/></svg>
+                        </span>
+                        <span>
+                            <strong class="block text-sm font-semibold text-stone-200">Sertifikat Keaslian Bernomor</strong>
+                            <span class="mt-1 block text-sm leading-relaxed text-stone-400">Setiap karya disertai nomor sertifikat langsung dari sentra Kamasan, Klungkung.</span>
+                        </span>
+                    </li>
+                </ul>
+
+                <a href="{{ route('about') }}" class="mt-9 inline-flex items-center gap-2 bg-[#F7C96B] hover:bg-[#f9d486] text-[#181410] font-semibold text-xs tracking-[0.15em] uppercase px-7 py-4 rounded-md transition">
+                    BACA KISAH KAMI <span aria-hidden="true">→</span>
+                </a>
             </div>
 
-            {{-- Right: Visual / Image Grid Preview --}}
-            <div class="about-media relative rounded-2xl overflow-hidden border border-[rgba(221,185,111,0.22)] bg-[#28241f] min-h-[400px] shadow-2xl flex items-center justify-center">
-                <div class="absolute inset-0 bg-radial from-[rgba(221,185,111,0.15)] to-transparent pointer-events-none"></div>
-                <img src="https://images.unsplash.com/photo-1582561285078-4359871e7d0f?auto=format&fit=crop&w=1000&q=80" alt="Proses Lukis Kamasan" class="w-full h-full object-cover absolute inset-0 opacity-80 hover:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#171513] via-transparent to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 z-10 p-5 bg-[#171513]/90 backdrop-blur-md rounded-xl border border-[rgba(221,185,111,0.2)]">
-                    <div class="flex items-center gap-3 mb-1">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#ddb96f] animate-pulse"></span>
-                        <span class="text-xs font-bold text-[#ddb96f] uppercase tracking-wider">Atelier Klungkung Bali</span>
-                    </div>
-                    <p class="text-xs text-[#a69a84]">Setiap mahakarya disertai sertifikasi keaslian bernomor langsung dari sentra Kamasan.</p>
+            <div class="relative overflow-hidden rounded-lg border border-amber-500/20 bg-[#1a1511] shadow-2xl">
+                <div class="km-home-batik-bg aspect-[4/3] w-full">
+                    <img src="{{ asset('images/about-kamasan.jpg') }}" alt="Studio pelukis Wayang Kamasan di Desa Kamasan" class="h-full w-full object-cover opacity-70" onerror="this.style.display='none'">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#120f0c]/90 via-transparent to-transparent"></div>
+                <div class="absolute inset-x-5 bottom-5 flex items-center gap-3 rounded-md border border-amber-500/20 bg-[#120f0c]/85 px-5 py-4 backdrop-blur">
+                    <span class="h-2 w-2 shrink-0 rounded-full bg-[#F5C767]"></span>
+                    <p class="text-xs leading-relaxed text-stone-300">
+                        <span class="font-semibold uppercase tracking-[0.15em] text-[#F5C767]">Atelier Klungkung, Bali</span><br>
+                        Setiap mahakarya lahir dari ketelitian kuas bambu dan filosofi sakral.
+                    </p>
                 </div>
             </div>
         </div>

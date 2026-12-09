@@ -2,6 +2,7 @@
 @import './layouts/navbar.css';
 @import './layouts/footer.css';
 @import './tracking/tracking-product.css';
+@import './home/home.css';
 
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
