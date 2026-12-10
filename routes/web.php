@@ -91,6 +91,10 @@ Route::get('/tracking', function () {
     return view('tracking.index');
 })->name('tracking.index');
 
+// Halaman detail per karya berdasarkan slug
+Route::get('/gallery/{slug}', function (string $slug) {
+    return view('gallery.show', ['slug' => $slug]);
+})->name('gallery.show');
 
 // tetapkan paling bawah ini di akhir file routes/web.php
 require __DIR__.'/auth.php';
