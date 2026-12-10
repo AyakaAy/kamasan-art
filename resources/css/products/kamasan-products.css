@@ -278,3 +278,29 @@
             border-color: var(--kamasan-gold-deep);
             background-color: var(--kamasan-surface-2);
         }
+
+        /* =========================================
+   ANIMASI SLIDE UP KATALOG PRODUK
+   ========================================= */
+.km-prod-anim .km-prod-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--km-prod-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.km-prod-anim .km-prod-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-prod-anim .km-prod-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

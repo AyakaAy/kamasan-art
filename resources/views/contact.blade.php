@@ -158,5 +158,44 @@
     </main>
 
     @include('layouts.footer')
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const page = document.querySelector('.km-contact-wrapper');
+        if (!page || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const targets = page.querySelectorAll(
+            '.km-hero > *, ' +
+            '.km-cta-banner, ' +
+            '.km-section-header > *, ' +
+            '.km-map-card, ' +
+            '.km-info-card'
+        );
+
+        targets.forEach((el) => {
+            el.classList.add('km-reveal');
+
+            const index = Array.from(el.parentElement.children).indexOf(el);
+            el.style.setProperty('--km-delay', Math.min(index, 4) * 120 + 'ms');
+        });
+
+        page.classList.add('km-anim');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                targets.forEach((el) => observer.observe(el));
+            });
+        });
+    });
+    </script>
 </body>
 </html>

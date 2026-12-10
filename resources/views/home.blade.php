@@ -39,10 +39,6 @@
                         <svg class="w-4 h-4 text-[#F5C767]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15.5 3.5 5 5L9 20l-5.5 1L4.5 15.5l11-12Zm0 0-11 12m11-12 3-3m-3 3L8.5 7"/></svg>
                         KUAS BULU &amp; BAMBU
                     </span>
-                    <span class="inline-flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#F5C767]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 0 1.6 3.4a1 1 0 0 0 1.4.5l1.1-.6-1-3m-3.1-.3-1 3.3a1 1 0 0 1-1.4.5l-1.1-.6 1-3m2.5-2.2v2.5"/></svg>
-                        SERTIFIKAT BERNOMOR
-                    </span>
                 </div>
             </div>
         </div>
@@ -69,7 +65,7 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6C19 16.4 12 21 12 21Z"/></svg>
                                 </span>
                                 <span>
-                                    <strong class="block text-sm font-semibold text-stone-200">Pakem Gelgel yang Sakral</strong>
+                                    <strong class="block text-sm font-semibold text-stone-200">Pakem Kamasan yang Sakral</strong>
                                     <span class="mt-1 block text-sm leading-relaxed text-stone-400">Ikonografi wayang mengikuti pakem klasik Bali tanpa penyimpangan bentuk dan karakter.</span>
                                 </span>
                             </li>
@@ -80,15 +76,6 @@
                                 <span>
                                     <strong class="block text-sm font-semibold text-stone-200">Pewarna Alami Buatan Tangan</strong>
                                     <span class="mt-1 block text-sm leading-relaxed text-stone-400">Pigmen dari batu, tanah, dan tumbuhan Bali yang diramu dan ditumbuk secara tradisional.</span>
-                                </span>
-                            </li>
-                            <li class="flex gap-4">
-                                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/25 bg-[#1a1511] text-[#F5C767]">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 0 1.6 3.4a1 1 0 0 0 1.4.5l1.1-.6-1-3m-3.1-.3-1 3.3a1 1 0 0 1-1.4.5l-1.1-.6 1-3"/></svg>
-                                </span>
-                                <span>
-                                    <strong class="block text-sm font-semibold text-stone-200">Sertifikat Keaslian Bernomor</strong>
-                                    <span class="mt-1 block text-sm leading-relaxed text-stone-400">Setiap karya disertai nomor sertifikat langsung dari sentra Kamasan, Klungkung.</span>
                                 </span>
                             </li>
                         </ul>
@@ -135,7 +122,7 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0-16C9.8 5.6 7.5 6.2 4.5 6.2v13.3c3 0 5.3-.6 7.5-2.2m0-13.3c2.2 1.6 4.5 2.2 7.5 2.2v13.3c-3 0-5.3-.6-7.5-2.2"/></svg>
                         </span>
                         <h3 class="km-home-serif mt-4 text-2xl font-semibold text-stone-100">Pakem Wayang Klasik</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-stone-400">Bentuk, garis, dan karakter tokoh mengikuti pakem Gelgel yang sakral dan tidak berubah sejak berabad-abad.</p>
+                        <p class="mt-3 text-sm leading-relaxed text-stone-400">Bentuk, garis, dan karakter tokoh mengikuti pakem Kamasan yang sakral dan tidak berubah sejak berabad-abad.</p>
                     </article>
 
                     <article class="km-heritage-card rounded-lg border border-amber-500/20 bg-[#1a1511] p-6 transition hover:border-amber-500/40">
@@ -158,8 +145,8 @@
                         <span class="flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/25 bg-[#120f0c] text-[#F5C767]">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15.5 3.5 5 5L9 20l-5.5 1L4.5 15.5l11-12Zm0 0-11 12m11-12 3-3m-3 3L8.5 7"/></svg>
                         </span>
-                        <h3 class="km-home-serif mt-4 text-2xl font-semibold text-stone-100">Proses Ngawi &amp; Nyawi</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-stone-400">Tahap menggambar pola (ngawi) dilanjutkan mewarnai (nyawi) dengan ketelitian kuas bulu dan bambu buatan tangan.</p>
+                        <h3 class="km-home-serif mt-4 text-2xl font-semibold text-stone-100">Proses Ngereka, Nyawi &amp; Pewarnaan</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-stone-400">Tahap menggambar pola (ngereka) dilanjutkan menambah ornamen (nyawi) dan terakhir mewarnai.</p>
                     </article>
                 </div>
             </div>
