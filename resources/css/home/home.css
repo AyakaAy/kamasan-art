@@ -1,0 +1,39 @@
+/* ==========================================================================
+   KAMASAN ART — Home (modular feature CSS, diimpor dari resources/css/app.css)
+   ========================================================================== */
+
+.km-home-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.km-home-sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Vignette gelap kiri-ke-kanan di atas foto hero + fade halus ke bawah. */
+.km-hero-overlay {
+    background:
+        linear-gradient(to top, #120f0c 0%, rgba(18, 15, 12, 0) 22%),
+        linear-gradient(to bottom, rgba(18, 15, 12, 0.55) 0%, rgba(18, 15, 12, 0) 18%),
+        linear-gradient(90deg, rgba(18, 15, 12, 0.96) 0%, rgba(18, 15, 12, 0.88) 42%, rgba(18, 15, 12, 0.45) 75%, rgba(18, 15, 12, 0.65) 100%);
+}
+
+/* ---------- Animasi muncul saat scroll ---------- */
+.km-anim .km-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition-delay: var(--km-delay, 0ms);
+}
+
+.km-anim .km-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Dasar charcoal gelap + pola geometris batik Bali (parang/kawung) opacity rendah. */
+.km-home-batik-bg {
+    background-color: #120f0c;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F5C767' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z'/%3E%3Cpath d='M48 22 L74 48 L48 74 L22 48 Z'/%3E%3Cpath d='M0 0 L20 20 M96 0 L76 20 M0 96 L20 76 M96 96 L76 76'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='96' cy='0' r='10'/%3E%3Ccircle cx='0' cy='96' r='10'/%3E%3Ccircle cx='96' cy='96' r='10'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='2.5' fill='%23F5C767' fill-opacity='0.06'/%3E%3C/svg%3E");
+    background-size: 96px 96px;
+}
