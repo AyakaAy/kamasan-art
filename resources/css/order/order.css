@@ -247,7 +247,7 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 18px 22px;
     background: var(--ka-gold);
     color: #171513;
@@ -740,3 +740,4 @@
 .ka-submit-button {
     border-radius: 8px;
 }
+

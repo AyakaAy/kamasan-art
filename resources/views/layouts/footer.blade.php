@@ -12,7 +12,7 @@
             <div class="footer-col-brand">
                 <div class="brand-header">
                     <div class="brand-logo-box">
-                        <img src="{{ asset('assets/logo/logo.jpg') }}"
+                        <img src="{{ asset('assets/logo/logo.webp') }}"
                              alt="Logo {{ $site['brand'] ?? 'MADE KAMASAN' }}"
                              class="brand-logo-img">
                     </div>
@@ -27,7 +27,7 @@
                 <div class="contact-block">
                     <span class="footer-heading-gold">KONTAK LANGSUNG STUDIO WHATSAPP</span>
                     <span class="wa-link">
-                        {{ $site['contact']['whatsapp'] ?? '08xxxxxxxxxx' }} (Atelier Direct)
+                        {{ $site['contact']['whatsapp'] ?? '08xxxxxxxxxx' }} 
                     </span>
                     <div class="ig-wrapper">
                         <a href="https://instagram.com/{{ ltrim($site['contact']['instagram'] ?? 'madekamasan_', '@') }}"
@@ -65,20 +65,21 @@
                     <li>
                         <a href="{{ Route::has('gallery') ? route('gallery') : url('/galeri') }}"
                            class="{{ request()->routeIs('gallery') ? 'active' : '' }}">
-                            Galeri &amp; Pameran
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ Route::has('tracking.index') ? route('tracking.index') : url('/lacak-pesanan') }}"
-                           class="{{ request()->routeIs('tracking.*') ? 'active' : '' }}">
-                            Lacak Pesanan
+                            Galeri 
                         </a>
                     </li>
                     <li>
                         <a href="{{ Route::has('contact') ? route('contact') : url('/kontak') }}"
                            class="{{ request()->routeIs('contact') ? 'active' : '' }}">
-                            Kontak Atelier
+                            Kontak 
                         </a>
+                      
+                    </li>
+                    <li>
+                          <a href="{{ Route::has('tracking.index') ? route('tracking.index') : url('/lacak-pesanan') }}"
+                           class="{{ request()->routeIs('tracking.*') ? 'active' : '' }}">
+                            Lacak Pesanan
+                        </a>  
                     </li>
                 </ul>
             </div>
@@ -97,7 +98,7 @@
                     <span class="footer-heading-gold">JAM BUKA KUNJUNGAN STUDIO</span>
                     <p class="hours-text">
                         Senin - Sabtu: 09:00 - 17:00 WITA<br>
-                        Minggu &amp; Hari Raya Suci: Khusus Janji Temu Kuratorial
+                        Minggu &amp; Hari Raya Suci: Khusus Janji Temu 
                     </p>
                 </div>
             </div>

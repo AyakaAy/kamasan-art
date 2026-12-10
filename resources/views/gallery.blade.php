@@ -9,245 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    @php
-        $viteGalleryCss = [];
-        if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot'))) {
-            if (file_exists(base_path('resources/css/home/gallery.css'))) {
-                $viteGalleryCss[] = 'resources/css/home/gallery.css';
-            }
-        }
-    @endphp
-
-    @if (!empty($viteGalleryCss))
-        @vite($viteGalleryCss)
-    @endif
-
+    @vite(['resources/css/home/gallery.css'])
     <style>
-        body.kamasan-body {
-            background-color: #14110F;
-            color: #F5F2EB;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .kamasan-serif {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .kamasan-eyebrow {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            color: #C5A059;
-        }
-
-        .kamasan-muted-text {
-            color: #A8A29E;
-        }
-
-        .kamasan-gold-accent {
-            color: #D4AF37;
-        }
-
-        .kamasan-filter-label {
-            color: #9C958B;
-            letter-spacing: 0.1em;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .kamasan-gallery-side {
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            width: clamp(160px, 18vw, 290px);
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.35s ease, visibility 0.35s ease, filter 0.35s ease;
-            background-repeat: no-repeat;
-            background-size: cover;
-            filter: contrast(1.08) saturate(1.12);
-        }
-
-        .kamasan-gallery-side--left {
-            left: 0;
-            background-image:
-                linear-gradient(
-                    to right,
-                    rgba(20, 17, 15, 0) 5%,
-                    rgba(20, 17, 15, 0.04) 28%,
-                    rgba(20, 17, 15, 0.28) 35%,
-                    rgba(20, 17, 15, 0.72) 48%,
-                    rgba(20, 17, 15, 1) 100%
-                ),
-                url('{{ asset('assets/images/kamasan/motif-kiri.png') }}');
-            background-position: left center;
-        }
-
-        .kamasan-gallery-side--right {
-            right: 0;
-            background-image:
-                linear-gradient(
-                    to left,
-                    rgba(20, 17, 15, 0) 5%,
-                    rgba(20, 17, 15, 0.04) 28%,
-                    rgba(20, 17, 15, 0.28) 35%,
-                    rgba(20, 17, 15, 0.72) 48%,
-                    rgba(20, 17, 15, 1) 100%
-                ),
-                url('{{ asset('assets/images/kamasan/motif-kanan.png') }}');
-            background-position: right center;
-        }
-
-        body.is-gallery-mode .kamasan-gallery-side {
-            opacity: 0.72;
-            visibility: visible;
-        }
-
-        body.kamasan-body > nav,
-        body.kamasan-body > main,
-        body.kamasan-body > footer {
-            position: relative;
-            z-index: 2;
-        }
-
-        @media (max-width: 1199.98px) {
-            .kamasan-gallery-side,
-            body.is-gallery-mode .kamasan-gallery-side {
-                display: none;
-            }
-        }
-
-        .kamasan-stack-container {
-            max-width: 820px;
-            margin: 0 auto;
-        }
-
-        .kamasan-gal-card {
-            background-color: #211E1A;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            overflow: hidden;
-            padding: 18px 20px 20px;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .kamasan-gal-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(212, 175, 55, 0.45);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-        }
-
-        .kamasan-gal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-
-        .kamasan-gal-code-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 5px 12px;
-            border-radius: 6px;
-            background-color: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            color: #D4AF37;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .kamasan-gal-stock {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 13px;
-            border-radius: 999px;
-            background-color: #171411;
-            color: #E7E5E4;
-            font-size: 12px;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .kamasan-gal-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: #4ADE80;
-        }
-
-        .kamasan-gal-stock.is-po .kamasan-gal-dot {
-            background-color: #FBBF24;
-        }
-
-        .kamasan-gal-stock.is-sold .kamasan-gal-dot {
-            background-color: #F87171;
-        }
-
-        .kamasan-gal-media {
-            background-color: #2A2622;
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
-
-        .kamasan-gal-media img {
-            width: 100%;
-            max-height: 430px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .kamasan-gal-body {
-            padding: 0 4px;
-        }
-
-        .kamasan-gal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
-            font-weight: 600;
-            color: #F5F2EB;
-            margin-bottom: 8px;
-        }
-
-        .kamasan-gal-desc {
-            color: #A8A29E;
-            font-size: 14px;
-            line-height: 1.65;
-            margin-bottom: 16px;
-        }
-
-        .kamasan-gal-footer {
-            padding-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 13px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .kamasan-gal-size {
-            color: #A8A29E;
-        }
-
-        .kamasan-gal-material {
-            color: #D4AF37;
-            font-weight: 500;
-            text-align: right;
+        :root {
+            --motif-kiri: url("{{ asset('assets/images/kamasan/motif-kiri.png') }}");
+            --motif-kanan: url("{{ asset('assets/images/kamasan/motif-kanan.png') }}");
         }
     </style>
 </head>
@@ -255,9 +21,9 @@
     <div class="kamasan-gallery-side kamasan-gallery-side--left" aria-hidden="true"></div>
     <div class="kamasan-gallery-side kamasan-gallery-side--right" aria-hidden="true"></div>
 
-    @if (\Illuminate\Support\Facades\View::exists('layouts.navbar'))
+    <div class="kamasan-full-bar">
         @include('layouts.navbar')
-    @endif
+    </div>
 
     @php
         $displayProducts = [
@@ -410,7 +176,7 @@
 
     <main class="container py-5">
         <div class="kamasan-stack-container">
-            <header class="text-center mx-auto mb-5" style="max-width: 720px;">
+            <header class="text-center mx-auto mb-5 reveal-up" style="max-width: 720px; --reveal-delay: 0ms;">
                 <div class="kamasan-eyebrow text-uppercase mb-2">
                     &mdash; Kurasi Karya Wayang Kamasan &mdash;
                 </div>
@@ -422,7 +188,7 @@
                 </p>
             </header>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 small kamasan-muted-text">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 small kamasan-muted-text reveal-up" style="--reveal-delay: 100ms;">
                 <div>
                     Menampilkan <strong class="kamasan-gold-accent">{{ count($displayProducts) }}</strong> koleksi karya
                 </div>
@@ -452,9 +218,10 @@
                         $titleVal = $product['name'] ?? 'Karya Kamasan';
                         $descVal = trim((string) ($product['description'] ?? ''));
                         $imgSrc = $resolveGalleryImage($product['image'] ?? '');
+                        $staggerDelay = min(($index + 1) * 110, 440);
                     @endphp
 
-                    <article class="kamasan-gal-card">
+                    <article class="kamasan-gal-card reveal-up" style="--reveal-delay: {{ $staggerDelay }}ms;">
                         <div class="kamasan-gal-header">
                             <span class="kamasan-gal-code-badge">
                                 {{ $codeLabel }} &middot; {{ $catLabel }}
@@ -492,13 +259,16 @@
     </main>
 
     @if (\Illuminate\Support\Facades\View::exists('layouts.footer'))
-        @include('layouts.footer')
+        <div class="kamasan-full-bar">
+            @include('layouts.footer')
+        </div>
     @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         (function () {
             document.body.classList.add('is-gallery-mode');
+
             document.querySelectorAll('img.kamasan-gallery-card-img[data-fallback]').forEach((img) => {
                 img.addEventListener('error', function () {
                     if (img.src !== img.dataset.fallback) {
@@ -506,6 +276,25 @@
                     }
                 }, { once: true });
             });
+
+            const revealItems = document.querySelectorAll('.reveal-up');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -30px 0px'
+                });
+
+                revealItems.forEach((el) => observer.observe(el));
+            } else {
+                revealItems.forEach((el) => el.classList.add('is-visible'));
+            }
         })();
     </script>
 </body>

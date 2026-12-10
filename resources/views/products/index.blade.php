@@ -182,6 +182,63 @@
                 });
             }
         })();
+        document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main.container');
+        if (!main || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const targets = main.querySelectorAll(
+            'header > *, ' +
+            '.kamasan-filter-panel:not(#catalogEmptyState), ' +
+            '#productCatalogGrid .catalog-product-item, ' +
+            '.kamasan-note-box'
+        );
+
+        targets.forEach((el, idx) => {
+            el.classList.add('km-prod-reveal');
+
+            // Beri jeda berurutan per baris (3 kolom) khusus untuk kartu produk
+            if (el.classList.contains('catalog-product-item')) {
+                const items = Array.from(el.parentElement.children);
+                const colIndex = items.indexOf(el) % 3;
+                el.style.setProperty('--km-prod-delay', (colIndex * 100) + 'ms');
+            } else {
+                const index = Array.from(el.parentElement.children).indexOf(el);
+                el.style.setProperty('--km-prod-delay', Math.min(index, 3) * 100 + 'ms');
+            }
+        });
+
+        main.classList.add('km-prod-anim');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                targets.forEach((el) => observer.observe(el));
+            });
+        });
+
+        // Pastikan produk yang baru muncul setelah tombol filter diklik ikut ter-reveal
+        document.querySelectorAll('#categoryFilterGroup button, #availabilityFilterGroup button, #resetCatalogFilters')
+            .forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    requestAnimationFrame(() => {
+                        document.querySelectorAll('#productCatalogGrid .catalog-product-item:not(.d-none)')
+                            .forEach((item, visibleIdx) => {
+                                item.style.setProperty('--km-prod-delay', ((visibleIdx % 3) * 90) + 'ms');
+                                item.classList.add('is-visible');
+                            });
+                    });
+                });
+            });
+    });
     </script>
     
 </body>

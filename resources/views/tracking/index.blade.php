@@ -86,7 +86,7 @@
                             <span class="km-pill is-gold">Pre-Order • Bertahap DP 50%</span>
                             <code>KM-20261121-PO7741</code>
                         </div>
-                        <h3>Plafoni Bale Kambang: Ramayana &amp; Sutasoma</h3>
+                        <h3>Ider - Ider Bale Gede: Ramayana</h3>
                         <p>Skema pembayaran DP 50% terverifikasi dan sisa pelunasan 50% (6 tahap kronologi).</p>
                         <a href="{{ route('tracking.show', ['code' => 'KM-20261121-PO7741']) }}" class="km-sample-link">
                             Buka Detail Tracking Pre-Order &rarr;

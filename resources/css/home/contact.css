@@ -460,3 +460,29 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   ANIMASI SLIDE UP SAAT SCROLL
+   ========================================= */
+.km-anim .km-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--km-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.km-anim .km-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .km-anim .km-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

@@ -39,9 +39,9 @@
 
     // Tujuan tombol pemesanan: halaman form (dikerjakan teman tim).
     // Route::has() mencegah error "Route not defined" selama route form belum dibuat.
-    $orderUrl = \Illuminate\Support\Facades\Route::has('orders.create')
-        ? route('orders.create', ['product' => $product['slug'] ?? ''])
-        : '#';
+    $orderUrl = Route::has('orders.create')
+    ? route('orders.create', ['slug' => $product['slug'] ?? ''])
+     : '#';
 @endphp
 
 <!DOCTYPE html>

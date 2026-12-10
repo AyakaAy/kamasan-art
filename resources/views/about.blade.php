@@ -40,7 +40,7 @@
             <div class="about-container about-split">
                 <div class="about-media">
                     {{-- Ganti path ini jika sudah ada foto khusus sejarah studio, misal: assets/images/about/story.webp --}}
-                    <img src="{{ asset('assets/images/hero/landing-pages.jpg') }}" alt="Sejarah dan perjalanan studio {{ $aboutName }}" loading="lazy">
+                    <img src="{{ asset('assets/images/hero/landing-pages.webp') }}" alt="Sejarah dan perjalanan studio {{ $aboutName }}" loading="lazy">
                 </div>
                 <div>
                     <h2 class="about-title">Sejarah Studio</h2>
