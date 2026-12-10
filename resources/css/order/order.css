@@ -1,0 +1,743 @@
+
+/* =========================================
+   KAMASAN ART - ORDER PAGE
+   Elegant Traditional Luxury
+========================================= */
+
+.ka-order-page,
+.ka-success-page {
+    --ka-bg: #171513;
+    --ka-surface: #211e1a;
+    --ka-surface-light: #29251f;
+    --ka-gold: #ddb96f;
+    --ka-text: #d5ccbf;
+    --ka-muted: #a69a84;
+    --ka-border: rgba(221, 185, 111, 0.22);
+
+    background: var(--ka-bg);
+    color: var(--ka-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+}
+
+.ka-order-page *,
+.ka-success-page * {
+    box-sizing: border-box;
+}
+
+.ka-order-page h1,
+.ka-order-page h2,
+.ka-order-page h3,
+.ka-order-page h4,
+.ka-success-page h1,
+.ka-success-page h2,
+.ka-success-page h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+.ka-eyebrow {
+    color: var(--ka-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* HERO */
+
+.ka-order-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    padding: 75px 9%;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(23, 21, 19, 0.98), rgba(23, 21, 19, 0.72)),
+        url('/assets/images/hero-kamasan.webp') center/cover;
+    border-bottom: 1px solid var(--ka-border);
+}
+
+.ka-order-hero-content {
+    max-width: 720px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ka-order-hero h1 {
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1.05;
+    color: var(--ka-text);
+    margin: 22px 0;
+}
+
+.ka-order-hero h1 em,
+.ka-success-page h1 em {
+    color: var(--ka-gold);
+    font-style: italic;
+}
+
+.ka-order-hero p {
+    color: var(--ka-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.ka-hero-line {
+    width: 65px;
+    height: 1px;
+    background: var(--ka-gold);
+    margin: 28px 0 15px;
+}
+
+.ka-hero-caption {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ka-muted);
+}
+
+/* MAIN CONTAINER */
+
+.ka-order-container {
+    max-width: 1250px;
+    padding: 40px 35px 100px;
+    margin: auto;
+}
+
+.ka-order-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 45px;
+}
+
+.ka-order-heading h2 {
+    font-size: 43px;
+    margin: 12px 0 5px;
+}
+
+.ka-order-heading p {
+    color: var(--ka-muted);
+    font-size: 12px;
+}
+
+.ka-order-number {
+    color: var(--ka-gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* GRID */
+
+.ka-order-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+    gap: 55px;
+    align-items: start;
+}
+
+.ka-form-column {
+    min-width: 0;
+}
+
+.ka-form-section {
+    padding: 20px 0 30px;
+    border-top: 1px solid var(--ka-border);
+}
+
+.ka-section-title {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.ka-section-number {
+    color: var(--ka-gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding-top: 5px;
+}
+
+.ka-section-title h3 {
+    font-size: 27px;
+    margin: 0 0 4px;
+}
+
+.ka-section-title p {
+    color: var(--ka-muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* FORM */
+
+.ka-form-group {
+    margin-bottom: 23px;
+}
+
+.ka-form-group label {
+    display: block;
+    color: var(--ka-text);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.ka-form-group label span {
+    color: var(--ka-gold);
+}
+
+.ka-form-group input,
+.ka-form-group select,
+.ka-form-group textarea {
+    width: 100%;
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border);
+    border-radius: 2px;
+    padding: 15px 16px;
+    color: var(--ka-text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 180ms ease;
+}
+
+.ka-form-group input:focus,
+.ka-form-group select:focus,
+.ka-form-group textarea:focus {
+    border-color: var(--ka-gold);
+}
+
+.ka-form-group input::placeholder,
+.ka-form-group textarea::placeholder {
+    color: #766e62;
+}
+
+.ka-form-group select {
+    cursor: pointer;
+}
+
+.ka-form-group select option {
+    background: var(--ka-surface);
+    color: var(--ka-text);
+}
+
+.ka-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.ka-error {
+    display: block;
+    color: #e58c80;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* SUBMIT BUTTON */
+
+.ka-submit-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 22px;
+    background: var(--ka-gold);
+    color: #171513;
+    border: 1px solid var(--ka-gold);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 180ms ease;
+}
+
+.ka-submit-button:hover {
+    background: transparent;
+    color: var(--ka-gold);
+}
+
+.ka-button-arrow {
+    font-size: 20px;
+}
+
+.ka-form-disclaimer {
+    color: var(--ka-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* SUMMARY */
+
+.ka-summary-column {
+    position: sticky;
+    top: 30px;
+}
+
+.ka-summary-card {
+    padding: 28px;
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border);
+}
+
+.ka-summary-card > h3 {
+    font-size: 30px;
+    margin: 10px 0 25px;
+}
+
+.ka-product-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: var(--ka-surface-light);
+    margin-bottom: 20px;
+}
+
+.ka-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ka-product-category {
+    color: var(--ka-gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ka-summary-card h4 {
+    font-size: 26px;
+    margin: 8px 0 20px;
+}
+
+.ka-product-detail,
+.ka-price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ka-border);
+    font-size: 11px;
+}
+
+.ka-product-detail span:first-child,
+.ka-price-row span {
+    color: var(--ka-muted);
+}
+
+.ka-product-detail span:last-child,
+.ka-price-row strong {
+    color: var(--ka-text);
+    text-align: right;
+}
+
+.ka-summary-divider {
+    height: 1px;
+    background: var(--ka-border);
+    margin: 25px 0;
+}
+
+.ka-price-label {
+    color: var(--ka-muted);
+    font-size: 11px;
+}
+
+.ka-preorder-price {
+    color: var(--ka-gold);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.ka-summary-total,
+.ka-success-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.ka-summary-total span,
+.ka-success-total span {
+    color: var(--ka-muted);
+    font-size: 11px;
+}
+
+.ka-summary-total strong,
+.ka-success-total strong {
+    color: var(--ka-gold);
+    font-size: 17px;
+}
+
+.ka-summary-note,
+.ka-success-message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--ka-surface-light);
+    padding: 17px;
+    margin-top: 25px;
+}
+
+.ka-note-icon,
+.ka-success-message span {
+    color: var(--ka-gold);
+}
+
+.ka-summary-note p,
+.ka-success-message p {
+    color: var(--ka-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ka-contact-card {
+    display: flex;
+    gap: 15px;
+    padding: 22px 5px;
+    margin-top: 20px;
+    border-top: 1px solid var(--ka-border);
+}
+
+.ka-contact-icon {
+    color: var(--ka-gold);
+    font-size: 20px;
+}
+
+.ka-contact-card h4 {
+    font-size: 21px;
+    margin: 0 0 5px;
+}
+
+.ka-contact-card p {
+    color: var(--ka-muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   SUCCESS PAGE
+========================================= */
+
+.ka-success-container {
+    max-width: 760px;
+    margin: auto;
+    padding: 90px 25px 100px;
+    text-align: center;
+}
+
+.ka-success-icon {
+    width: 75px;
+    height: 75px;
+    border: 1px solid var(--ka-gold);
+    color: var(--ka-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    font-size: 35px;
+}
+
+.ka-success-page h1 {
+    font-size: clamp(42px, 6vw, 60px);
+    margin: 15px 0;
+}
+
+.ka-success-description {
+    max-width: 500px;
+    margin: 0 auto;
+    color: var(--ka-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.ka-tracking-box {
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border);
+    padding: 30px 20px;
+    margin: 45px 0;
+}
+
+.ka-tracking-box span {
+    display: block;
+    color: var(--ka-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.ka-tracking-box strong {
+    display: block;
+    color: var(--ka-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.ka-tracking-box p {
+    color: var(--ka-muted);
+    font-size: 10px;
+    margin: 0;
+}
+
+/* SUCCESS DETAILS */
+
+.ka-success-detail {
+    text-align: left;
+    padding: 30px;
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border);
+}
+
+.ka-success-heading {
+    margin-bottom: 25px;
+}
+
+.ka-success-heading h2,
+.ka-progress-section h2 {
+    font-size: 31px;
+    margin: 8px 0 0;
+}
+
+.ka-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--ka-border);
+    font-size: 11px;
+}
+
+.ka-detail-row span {
+    color: var(--ka-muted);
+}
+
+.ka-detail-row strong {
+    color: var(--ka-text);
+    text-align: right;
+}
+
+.ka-detail-row .ka-status-text {
+    color: var(--ka-gold);
+}
+
+.ka-success-total {
+    border-top: 1px solid var(--ka-border);
+    margin-top: 15px;
+}
+
+/* PROGRESS */
+
+.ka-progress-section {
+    text-align: left;
+    padding: 40px 5px;
+}
+
+.ka-progress-list {
+    margin-top: 30px;
+    border-left: 1px solid var(--ka-border);
+    padding-left: 25px;
+}
+
+.ka-progress-item {
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.ka-progress-dot {
+    position: absolute;
+    left: -31px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    background: var(--ka-gold);
+    border-radius: 50%;
+}
+
+.ka-progress-item h3 {
+    font-size: 21px;
+    margin: 0 0 5px;
+}
+
+.ka-progress-item p {
+    color: var(--ka-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* SUCCESS ACTIONS */
+
+.ka-success-message {
+    text-align: left;
+    margin: 10px 0 30px;
+}
+
+.ka-success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.ka-success-primary,
+.ka-success-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 180ms ease;
+}
+
+.ka-success-primary {
+    background: var(--ka-gold);
+    color: var(--ka-bg);
+    border: 1px solid var(--ka-gold);
+}
+
+.ka-success-primary:hover {
+    background: transparent;
+    color: var(--ka-gold);
+}
+
+.ka-success-secondary {
+    color: var(--ka-gold);
+    border: 1px solid var(--ka-border);
+}
+
+.ka-success-secondary:hover {
+    border-color: var(--ka-gold);
+}
+
+.ka-success-footer {
+    color: var(--ka-muted);
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .ka-order-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ka-summary-column {
+        position: static;
+    }
+
+    .ka-order-hero {
+        min-height: 340px;
+        padding: 60px 7%;
+    }
+}
+
+@media (max-width: 600px) {
+    .ka-order-container {
+        padding: 50px 20px 70px;
+    }
+
+    .ka-order-heading {
+        align-items: flex-start;
+    }
+
+    .ka-order-heading h2 {
+        font-size: 35px;
+    }
+
+    .ka-order-number {
+        font-size: 9px;
+        white-space: nowrap;
+        margin-top: 15px;
+    }
+
+    .ka-order-hero {
+        min-height: 320px;
+        padding: 50px 25px;
+    }
+
+    .ka-order-hero h1 {
+        font-size: 44px;
+    }
+
+    .ka-summary-card {
+        padding: 22px;
+    }
+
+    .ka-success-container {
+        padding: 65px 20px;
+    }
+
+    .ka-success-detail {
+        padding: 22px 17px;
+    }
+
+    .ka-detail-row {
+        font-size: 10px;
+    }
+
+    .ka-tracking-box strong {
+        font-size: 25px;
+    }
+
+}
+
+    .ka-tracking-box .ka-tracking-code {
+        font-family: 'Courier New', Courier, monospace !important;
+        font-weight: 500;
+        color: #FFFFFF !important;
+    }
+
+.ka-back-product-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 12px;
+    border: 1px solid #DDB96F;
+    border-radius: 6px;
+    color: #DDB96F;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    
+}
+
+.ka-back-product-button:hover {
+    background: #DDB96F;
+    color: #171513;
+}
+
+
+.ka-back-product-button,
+.ka-submit-button {
+    border-radius: 8px;
+}
+

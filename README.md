@@ -59,28 +59,10 @@ Pembagian tanggung jawab awal kelompok:
 
 | Anggota | Peran | Tanggung Jawab |
 |---|---|---|
-| Anggota 1 | Laravel & Integration | - Mengatur routing dan Controller.
-- Menyiapkan struktur data dan integrasi Laravel.
-- Menghubungkan data dengan halaman Blade.
-- Mengelola struktur Git dan branch.
-- Melakukan code review, merge Pull Request, dan integrasi keseluruhan proyek. |
-| Anggota 2 | UI/UX & Frontend | - Membuat wireframe dan desain antarmuka website.
-- Menentukan konsep visual, warna, tipografi, dan komponen UI.
-- Mengimplementasikan halaman Home / Landing Page.
-- Memastikan konsistensi desain ant halaman. |
-| Anggota 3 | Frontend Developer | - Mengimplementasikan halaman katalog produk.
-- Membuat komponen kartu produk.
-- Mengimplementasikan halaman detail produk.
-- Mengatur responsive design untuk halaman produk. |
-| Anggota 4 | Content & Asset Manager | - Mengumpulkan dan melengkapi informasi UMKM.
-- Mengelola foto dan aset gambar website.
-- Menyiapkan data serta deskripsi produk.
-- Menyusun konten profil dan informasi studio.
-- Mengelola dokumentasi proyek. |
-| Anggota 5 |  Frontend Developer  | - Mengimplementasikan halaman About Us.
-- Mengimplementasikan halaman Contact.
-- Membuat komponen Blade pendukung sesuai kebutuhan.
-- Membantu pengujian tampilan dan fungsionalitas website.
-- Memastikan halaman responsif dan konsisten dengan desain. |
+| Anggota 1 | Laravel & Integration | 1. Mengatur routing dan Controller. <br>2. Menyiapkan struktur data dan integrasi Laravel. <br>3. Menghubungkan data dengan halaman Blade. <br>3. Mengelola struktur Git dan branch. <br>4. Melakukan code review, merge Pull Request, dan integrasi keseluruhan proyek. |
+| Anggota 2 | UI/UX & Frontend | 1. Membuat wireframe dan desain antarmuka website. <br>2. Menentukan konsep visual, warna, tipografi, dan komponen UI.<br>3. Mengimplementasikan halaman Home / Landing Page. <br>4. Memastikan konsistensi desain ant halaman. |
+| Anggota 3 | Frontend Developer | 1. Mengimplementasikan halaman katalog produk. <br>2. Membuat komponen kartu produk. <br>3. Mengimplementasikan halaman detail produk. <br>4. Mengatur responsive design untuk halaman produk. |
+| Anggota 4 | Content & Asset Manager | 1. Mengumpulkan dan melengkapi informasi UMKM. <br>2. Mengelola foto dan aset gambar website. <br>3. Menyiapkan data serta deskripsi produk. <br>4. Menyusun konten profil dan informasi studio. <br> 5. Mengelola dokumentasi proyek. |
+| Anggota 5 |  Frontend Developer  | 1. Mengimplementasikan halaman About Us. <br> 2. Mengimplementasikan halaman Contact. <br>3. Membuat komponen Blade pendukung sesuai kebutuhan. <br>4. Membantu pengujian tampilan dan fungsionalitas website. <br> 5. Memastikan halaman responsif dan konsisten dengan desain. |
 
 **Catatan:** Pembagian ini bersifat sementara dan dapat disesuaikan berdasarkan perkembangan kemampuan masing-masing anggota.

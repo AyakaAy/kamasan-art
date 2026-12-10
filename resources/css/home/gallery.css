@@ -1,0 +1,274 @@
+/* ==========================================
+   BASE & TYPOGRAPHY
+   ========================================== */
+body.kamasan-body {
+    background-color: #14110F;
+    color: #F5F2EB;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.kamasan-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.kamasan-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #C5A059;
+}
+
+.kamasan-muted-text {
+    color: #A8A29E;
+}
+
+.kamasan-gold-accent {
+    color: #D4AF37;
+}
+
+.kamasan-filter-label {
+    color: #9C958B;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   FULL-WIDTH NAVBAR & FOOTER LAYER
+   ========================================== */
+.kamasan-full-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    background-color: #14110F;
+}
+
+body.kamasan-body > main {
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================
+   SIDE ORNAMENT / GALLERY MOTIF
+   ========================================== */
+.kamasan-gallery-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: clamp(160px, 18vw, 290px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease, filter 0.35s ease;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: contrast(1.08) saturate(1.12);
+}
+
+.kamasan-gallery-side--left {
+    left: 0;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(20, 17, 15, 0) 5%,
+            rgba(20, 17, 15, 0.04) 28%,
+            rgba(20, 17, 15, 0.28) 35%,
+            rgba(20, 17, 15, 0.72) 48%,
+            rgba(20, 17, 15, 1) 100%
+        ),
+        var(--motif-kiri);
+    background-position: left center;
+}
+
+.kamasan-gallery-side--right {
+    right: 0;
+    background-image:
+        linear-gradient(
+            to left,
+            rgba(20, 17, 15, 0) 5%,
+            rgba(20, 17, 15, 0.04) 28%,
+            rgba(20, 17, 15, 0.28) 35%,
+            rgba(20, 17, 15, 0.72) 48%,
+            rgba(20, 17, 15, 1) 100%
+        ),
+        var(--motif-kanan);
+    background-position: right center;
+}
+
+body.is-gallery-mode .kamasan-gallery-side {
+    opacity: 0.72;
+    visibility: visible;
+}
+
+@media (max-width: 1199.98px) {
+    .kamasan-gallery-side,
+    body.is-gallery-mode .kamasan-gallery-side {
+        display: none;
+    }
+}
+
+/* ==========================================
+   GALLERY LAYOUT & CARDS
+   ========================================== */
+.kamasan-stack-container {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.kamasan-gal-card {
+    background-color: #211E1A;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 18px 20px 20px;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kamasan-gal-card.is-visible:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.kamasan-gal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.kamasan-gal-code-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background-color: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #D4AF37;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kamasan-gal-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background-color: #171411;
+    color: #E7E5E4;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kamasan-gal-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #4ADE80;
+}
+
+.kamasan-gal-stock.is-po .kamasan-gal-dot {
+    background-color: #FBBF24;
+}
+
+.kamasan-gal-stock.is-sold .kamasan-gal-dot {
+    background-color: #F87171;
+}
+
+.kamasan-gal-media {
+    background-color: #2A2622;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.kamasan-gal-media img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    display: block;
+}
+
+.kamasan-gal-body {
+    padding: 0 4px;
+}
+
+.kamasan-gal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #F5F2EB;
+    margin-bottom: 8px;
+}
+
+.kamasan-gal-desc {
+    color: #A8A29E;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.kamasan-gal-footer {
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.kamasan-gal-size {
+    color: #A8A29E;
+}
+
+.kamasan-gal-material {
+    color: #D4AF37;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* ==========================================
+   ANIMASI SLIDE-UP
+   ========================================== */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

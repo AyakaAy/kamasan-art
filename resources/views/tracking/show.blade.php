@@ -16,36 +16,10 @@
     {{-- 1. Navbar --}}
     @include('layouts.navbar')
 
-    @php
-        $order = $order ?? [
-            'code' => 'KM-20261121-PO7741',
-            'type' => 'pre_order',
-            'type_label' => 'Pre-Order Kustom (PO Sangging)',
-            'product_name' => 'Ider - Ider',
-            'product_category' => 'Upacara Adat',
-            'dimensions' => '320 x 180 cm • Kain Blacu Tebal & Prada Emas',
-            'image' => 'assets/images/products/ider-ider.webp',
-            'quantity' => 1,
-            'masked_buyer' => 'Ma*******a',
-            'created_at' => '28 Oktober 2026',
-            'estimate' => '45 Hari Kerja (Est. 15 Des 2026)',
-            'delivery_method' => 'Antar Langsung & Pemasangan Studio',
-            'destination' => 'Kawasan Sanur, Denpasar Selatan',
-            'status_badge' => 'Sedang Dikerjakan',
-            'status_title' => 'Tahap 4 dari 6: Pengerjaan Mahakarya oleh Sangging',
-            'status_desc' => 'Empu lukis Kamasan sedang menggoreskan narasi wayang menggunakan pigmen batu alami tradisional.',
-            'payment_badge' => 'DP Lunas / Menunggu Pelunasan',
-            'payment_title' => 'DP 50% Terverifikasi • Menunggu Pelunasan (Balance Due)',
-            'total_price' => 'Rp 28.500.000',
-            'dp_amount' => 'Rp 14.250.000',
-            'balance_amount' => 'Rp 14.250.000',
-            'paid_date' => '30 Okt 2026',
-            'active_step' => 4,
-            'total_steps' => 6,
-            'steps' => [],
-        ];
-        $isReadyStock = ($order['type'] ?? 'ready_stock') === 'ready_stock';
-    @endphp
+        @php
+                $isReadyStock = ($order['type'] ?? 'ready_stock') === 'ready_stock';
+                $isPreOrder   = ($order['type'] ?? '') === 'pre_order';
+        @endphp
 
     {{-- 2. Konten Utama Detail Tracking --}}
     <main class="km-track-page">
@@ -165,13 +139,15 @@
 
                     {{-- Gambar Karya Sesuai Produk yang Dipesan --}}
                     <div class="km-artwork-box">
-                        <img src="{{ asset($order['image']) }}" alt="{{ $order['product_name'] }}">
+                        <img src="{{ asset(preg_replace('#^public/#', '', $order['image'])) }}" alt="{{ $order['product_name'] }}">
                         <div class="km-artwork-caption">
                             <span>{{ $order['product_category'] }}</span>
                             <h3>{{ $order['product_name'] }}</h3>
                             <p>{{ $order['dimensions'] }}</p>
                         </div>
                     </div>
+
+                    {{-- Detail Pemesanan --}}
 
                     <dl class="km-spec-list">
                         <div class="km-spec-item">
