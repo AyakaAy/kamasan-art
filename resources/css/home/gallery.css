@@ -1,0 +1,227 @@
+.kamasan-gallery-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: clamp(120px, 14vw, 220px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+    visibility: visible;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.kamasan-gallery-side--left {
+    left: 0;
+    /* Gelap di sisi kanan (menuju konten), lebih jelas di sisi kiri */
+    background-image:
+        linear-gradient(to right, rgba(21, 19, 17, 0.25), rgba(21, 19, 17, 0.98)),
+        url('/images/kamasan/motif-kiri.png');
+    background-position: left center;
+}
+
+.kamasan-gallery-side--right {
+    right: 0;
+    /* Gelap di sisi kiri (menuju konten), lebih jelas di sisi kanan */
+    background-image:
+        linear-gradient(to left, rgba(21, 19, 17, 0.25), rgba(21, 19, 17, 0.98)),
+        url('/images/kamasan/motif-kanan.png');
+    background-position: right center;
+}
+
+/* Tetap dukung class .is-gallery-mode bila dipakai */
+body.is-gallery-mode .kamasan-gallery-side {
+    opacity: 0.72;
+    visibility: visible;
+}
+
+body.kamasan-body > nav,
+body.kamasan-body > main,
+body.kamasan-body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1199.98px) {
+    .kamasan-gallery-side,
+    body.is-gallery-mode .kamasan-gallery-side {
+        display: none;
+    }
+}
+
+body {
+    background-color: #151311;
+    color: #E2DCD5;
+    min-height: 100vh;
+    padding: 40px 60px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Section */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.category-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C2964C;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #9E968E;
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Sub-Header Info */
+.sub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 13px;
+}
+
+.collection-count {
+    color: #A39D95;
+}
+
+.collection-count span {
+    color: #E4A834;
+    font-weight: 700;
+}
+
+.brand-name {
+    color: #8C847A;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+/* Card Item */
+.card {
+    background-color: #25211E;
+    border-radius: 14px;
+    border: 1px solid #2F2A26;
+    padding: 16px;
+    aspect-ratio: 1 / 1.05;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Card Top Badge */
+.card-top {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    background-color: #171513;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    gap: 6px;
+}
+
+.badge-status::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #EF5959;
+    border-radius: 50%;
+}
+
+/* Card Center Placeholder */
+.card-center {
+    text-align: center;
+    color: #7A726A;
+    font-size: 13px;
+    margin: auto 0;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tag-category {
+    align-self: flex-start;
+    background-color: #171513;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.size-info {
+    color: #A39D95;
+}
+
+.material-info {
+    color: #E4A834;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 24px 16px;
+    }
+}
