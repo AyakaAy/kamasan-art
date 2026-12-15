@@ -46,15 +46,15 @@ public function about()
 
         // Pengolahan data dari site.php & about.php
         $brandName = ucwords(strtolower($siteData['brand'] ?? 'Made Kamasan'));
-        $whatsappRaw = $siteData['contact']['whatsapp'] ?? '082147399631';
+        $whatsappRaw = $siteData['contact']['whatsapp'] ?? '08xxxxxxxxxxxxx';
         $instagram = $siteData['contact']['instagram'] ?? '@madekamasan_';
         $fullAddress = $siteData['location']['gmap'] ?? 'Jl. Pande Mas, Kamasan, Kec. Klungkung, Kabupaten Klungkung, Bali 80716';
 
         // Format nomor WhatsApp (+62 ...) & URL wa.me
         $cleanWa = preg_replace('/[^0-9]/', '', $whatsappRaw);
         if (str_starts_with($cleanWa, '0')) {
-            $formattedWhatsapp = '+62 821-4739-9631' . substr($cleanWa, 1);
-            $waNumber = '082147399631' . substr($cleanWa, 1);
+            $formattedWhatsapp = '+62 8xxxxxxxxxxxx' . substr($cleanWa, 1);
+            $waNumber = '08xxxxxxxxxxxxx' . substr($cleanWa, 1);
         } else {
             $formattedWhatsapp = $whatsappRaw;
             $waNumber = $cleanWa;

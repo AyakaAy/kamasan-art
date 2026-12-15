@@ -9,21 +9,6 @@
 
 @section('content')
 
-@php
-    $productName = $product['name'] ?? 'Karya Kamasan';
-    $productImage = $product['image'] ?? null;
-    $productCategory = $product['category'] ?? 'Karya Seni Kamasan';
-    $productSize = $product['size'] ?? '-';
-
-    $orderType = strtolower(str_replace(
-        [' ', '-'],
-        '_',
-        $product['order_type'] ?? 'ready_stock'
-    ));
-
-    $isPreOrder = $orderType === 'pre_order';
-    $unitPrice = $isPreOrder ? 0 : (float) ($product['price'] ?? 0);
-@endphp
 
 <div class="ka-order-page">
 

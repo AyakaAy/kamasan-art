@@ -9,25 +9,6 @@
 
 @section('content')
 
-@php
-    $trackingCode = $order['tracking_code'] ?? '-';
-    $productName = $order['product_name'] ?? 'Karya Kamasan';
-    $buyerName = $order['buyer_name'] ?? '-';
-    $quantity = $order['quantity'] ?? 1;
-    $deliveryMethod = $order['delivery_method'] ?? '-';
-    $deliveryArea = $order['delivery_area'] ?? '-';
-    $orderStatus = $order['order_status'] ?? 'Menunggu Konfirmasi';
-    $totalPrice = $order['total_price'] ?? null;
-    $steps = $order['steps'] ?? [];
-
-    $deliveryLabels = [
-        'pickup' => 'Ambil di Studio',
-        'courier' => 'Kurir',
-        'studio_delivery' => 'Pengantaran Studio',
-    ];
-
-    $deliveryLabel = $deliveryLabels[$deliveryMethod] ?? $deliveryMethod;
-@endphp
 
 <div class="ka-success-page">
 
