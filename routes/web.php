@@ -1,53 +1,57 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\OrderController;
-use Illuminate\Support\Facades\Http;
 
-// Halaman Informasi Publik (HomeController)
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// ==================================================
+// HALAMAN INFORMASI PUBLIK (HomeController)
+// ==================================================
+
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
+
 Route::get('/home', [HomeController::class, 'index']);
-Route::get('/about', [HomeController::class, 'about'])->name('about');
-Route::get('/galeri', [HomeController::class, 'gallery'])->name('gallery');
-Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
-Route::view('/tracking', 'tracking.index')->name('tracking');
 
-// login admin
-Route::view('/admin/login', 'admin.login')->name('admin.login');
+Route::get('/about', [HomeController::class, 'about'])
+    ->name('about');
 
-// Halaman Katalog & Detail Produk (ProductController)
-Route::get('/products', [ProductController::class, 'index'])->name('products.index');
-Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/galeri', [HomeController::class, 'gallery'])
+    ->name('gallery');
 
-// Halaman Lacak Pesanan (TrackingController)
-Route::get('/tracking', [TrackingController::class, 'index'])
-    ->middleware('throttle:20,1')
-    ->name('tracking.index');
+Route::get('/contact', [HomeController::class, 'contact'])
+    ->name('contact');
 
-// Halaman detail hasil pelacakan (menghilangkan error Route [tracking.show] not defined)
-Route::get('/tracking/detail', [TrackingController::class, 'show'])
-    ->middleware('throttle:20,1')
-    ->name('tracking.show');
 
-// home
-Route::get('/home', function () {
-    return view('home');
-});
+// ==================================================
+// KATALOG & DETAIL PRODUK (ProductController)
+// ==================================================
 
-// katalog produk
-Route::get('/products', function () {
-    return view('products.index');
-})->name('products.index');
+Route::get('/products', [ProductController::class, 'index'])
+    ->name('products.index');
 
-// detail produk
-Route::get('/products/{slug}', function (string $slug) {
-    return view('products.show', ['slug' => $slug]);
-})->name('products.show');
+Route::get('/products/{slug}', [ProductController::class, 'show'])
+    ->name('products.show');
 
-// Pemesanan
+
+    // ==================================================
+// GALLERY (ProductController)
+// ==================================================
+
+    Route::get('/galeri', [ProductController::class, 'gallery'])
+    ->name('gallery');
+
+
+// ==================================================
+// PEMESANAN (OrderController)
+// ==================================================
+
 Route::get('/orders/{slug}', [OrderController::class, 'create'])
     ->name('orders.create');
 
@@ -57,44 +61,86 @@ Route::post('/orders/{slug}', [OrderController::class, 'store'])
 Route::get('/orders/success/{trackingCode}', [OrderController::class, 'success'])
     ->name('orders.success');
 
-// provinsi, kota, kecamatan, desa
+
+// ==================================================
+// TRACKING PESANAN (TrackingController)
+// ==================================================
+
+Route::get('/tracking', [TrackingController::class, 'index'])
+    ->middleware('throttle:20,1')
+    ->name('tracking.index');
+
+Route::get('/tracking/detail', [TrackingController::class, 'show'])
+    ->middleware('throttle:20,1')
+    ->name('tracking.show');
+
+
+// ==================================================
+// LOGIN ADMIN
+// ==================================================
+
+Route::view('/admin/login', 'admin.login')
+    ->name('admin.login');
+
+
+// ==================================================
+// API WILAYAH INDONESIA
+// ==================================================
+
 Route::get('/api/wilayah/{level}/{id?}', function ($level, $id = null) {
-    $baseUrl = 'https://wilayah.web.id/api';
+
+    $baseUrl = 'https://www.emsifa.com/api-wilayah-indonesia/api';
 
     $url = match ($level) {
-        'provinces' => "$baseUrl/provinces",
-        'regencies' => "$baseUrl/regencies/$id",
-        'districts' => "$baseUrl/districts/$id",
-        'villages' => "$baseUrl/villages/$id",
-        default => null,
+        'provinces' => "$baseUrl/provinces.json",
+        'regencies' => $id ? "$baseUrl/regencies/$id.json" : null,
+        'districts' => $id ? "$baseUrl/districts/$id.json" : null,
+        'villages'  => $id ? "$baseUrl/villages/$id.json" : null,
+        default     => null,
     };
 
     if (!$url) {
-        return response()->json(['message' => 'Wilayah tidak ditemukan'], 404);
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Wilayah tidak ditemukan',
+            'data' => [],
+        ], 404);
     }
 
-    $response = Http::timeout(15)->get($url, [
-        'limit' => 1000,
-        'page' => 1,
-    ]);
+    // Cache selama 24 jam
+    $data = Cache::remember(
+        "wilayah_{$level}_{$id}",
+        now()->addDay(),
+        function () use ($url) {
 
-    return response()->json($response->json(), $response->status());
+            $response = Http::withoutVerifying()
+                ->timeout(15)
+                ->get($url);
+
+            if (!$response->successful() || !is_array($response->json())) {
+                return [];
+            }
+
+            // Menyesuaikan key ID menjadi code untuk JavaScript
+            return collect($response->json())
+                ->map(fn ($item) => [
+                    'code' => $item['id'] ?? '',
+                    'name' => $item['name'] ?? '',
+                ])
+                ->values()
+                ->all();
+        }
+    );
+
+    return response()->json([
+        'status' => 'success',
+        'data' => $data,
+    ]);
 });
 
-// form login admin
-Route::get('/admin/login', function () {
-    return view('auth.login');
-})->name('admin.login');
 
-// lacak pesanan
-Route::get('/tracking', function () {
-    return view('tracking.index');
-})->name('tracking.index');
+// ==================================================
+// AUTHENTICATION ROUTES
+// ==================================================
 
-// Halaman detail per karya berdasarkan slug
-Route::get('/gallery/{slug}', function (string $slug) {
-    return view('gallery.show', ['slug' => $slug]);
-})->name('gallery.show');
-
-// tetapkan paling bawah ini di akhir file routes/web.php
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

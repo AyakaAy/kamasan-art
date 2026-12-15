@@ -6,10 +6,25 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css',
-                'resources/css/products/kamasan-products.css',
+            input: [
+                // css
+                'resources/css/app.css',
+                'resources/css/auth/login.css',
                 'resources/css/home/about.css',
-                'resources/js/app.js',],
+                'resources/css/home/contact.css',
+                'resources/css/home/gallery.css',
+                'resources/css/home/home.css',
+                'resources/css/layouts/footer.css',
+                'resources/css/layouts/navbar.css',
+                'resources/css/order/order.css',
+                'resources/css/layouts/footer.css',
+                'resources/css/products/kamasan-products.css',
+                'resources/css/tracking/tracking-product.css',
+
+
+                // js
+                'resources/js/app.js',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
