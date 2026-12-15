@@ -1,49 +1,3 @@
-@php
-    $dataFile = base_path('resources/data/products.php');
-    $loadedData = file_exists($dataFile) ? include $dataFile : [];
-    $allProducts = $products ?? ($loadedData['products'] ?? []);
-
-    if (!isset($product)) {
-        $requestedSlug = $slug ?? request()->route('slug') ?? request()->query('slug');
-        $product = collect($allProducts)->firstWhere('slug', $requestedSlug) ?? ($allProducts[0] ?? []);
-    }
-
-    $relatedProducts = $relatedProducts ?? collect($allProducts)
-        ->reject(fn ($item) => ($item['slug'] ?? '') === ($product['slug'] ?? ''))
-        ->unique('slug')
-        ->take(3)
-        ->all();
-
-    $orderTypeRaw = strtolower(trim($product['order_type'] ?? 'ready_stock'));
-    $isPreOrder = str_contains($orderTypeRaw, 'pre') || $orderTypeRaw === 'po';
-    $stock = (int) ($product['stock'] ?? 0);
-    $isOutOfStock = !$isPreOrder && $stock <= 0;
-
-    $availabilityKey = $isOutOfStock ? 'sold' : ($isPreOrder ? 'po' : 'ready');
-    $availabilityLabel = $isOutOfStock
-        ? 'Stok Habis'
-        : ($isPreOrder ? 'Pre-Order' : "Ready: {$stock} unit");
-
-    $rawPrice = $product['price'] ?? null;
-    if (is_string($rawPrice) && trim($rawPrice) !== '') {
-        $formattedPrice = str_starts_with(trim($rawPrice), 'Rp') ? trim($rawPrice) : 'Rp ' . trim($rawPrice);
-    } elseif (is_numeric($rawPrice) && (float) $rawPrice > 0) {
-        $formattedPrice = 'Rp ' . number_format((float) $rawPrice, 0, ',', '.');
-    } else {
-        $formattedPrice = 'Hubungi Studio';
-    }
-
-    $catalogUrl = \Illuminate\Support\Facades\Route::has('products.index')
-        ? route('products.index')
-        : url('/products');
-
-    // Tujuan tombol pemesanan: halaman form (dikerjakan teman tim).
-    // Route::has() mencegah error "Route not defined" selama route form belum dibuat.
-    $orderUrl = Route::has('orders.create')
-    ? route('orders.create', ['slug' => $product['slug'] ?? ''])
-     : '#';
-@endphp
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -133,15 +87,18 @@
 
                     <div class="d-grid gap-2">
                         @if ($isOutOfStock)
-                         {{-- Stok habis: pesanan tidak bisa diajukan --}}
-                         <button type="button" class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase" disabled></button>
-                          Stok Habis
-                          </button>
-                        @else
-                        <a href="{{ $orderUrl }}"
-                           class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase">
-                            {{ $isPreOrder ? 'Ajukan Pre-Order' : 'Pesan Karya Ini' }}
-                        </a>
+                                <button
+                                    type="button"
+                                    class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase"
+                                    disabled
+                                >
+                                    Stok Habis
+                                </button>
+                            @else
+                                <a href="{{ $orderUrl }}"
+                                class="btn kamasan-btn-primary py-3 fw-semibold text-uppercase">
+                                    {{ $isPreOrder ? 'Ajukan Pre-Order' : 'Pesan Karya Ini' }}
+                                </a>
                         @endif
                         <a href="{{ $catalogUrl }}" class="btn kamasan-btn-secondary py-2">
                             Jelajahi Karya Lainnya

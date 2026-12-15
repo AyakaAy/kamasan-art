@@ -63,7 +63,7 @@
                 <p class="form-eyebrow">Autentikasi Pengelola</p>
                 <h2 class="form-title">Masuk ke Konsol Studio</h2>
                 <p class="form-subtitle">
-                    Silakan masukkan kredensial administrator resmi untuk mengelola katalog dan status pesanan.
+                    Silakan masukkan administrator resmi untuk mengelola katalog dan status pesanan.
                 </p>
 
                 <form method="POST" action="{{ route('admin.login.post') }}" novalidate>
