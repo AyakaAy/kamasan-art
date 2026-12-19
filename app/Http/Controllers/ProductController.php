@@ -2,10 +2,34 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 class ProductController extends Controller
 {
+    /**
+     * Mengambil produk aktif dari database dalam format
+     * array agar tetap kompatibel dengan Blade yang ada.
+     */
+    private function loadProducts(): array
+    {
+        return Product::with('category')
+            ->where('is_active', true)
+            ->orderByDesc('is_featured')
+            ->orderBy('name')
+            ->get()
+            ->map(function ($product) {
+                $data = $product->toArray();
+
+                // Pertahankan format category yang digunakan Blade lama.
+                $data['category'] = $product->category?->name ?? 'Koleksi';
+                $data['category_slug'] = $product->category?->slug ?? 'koleksi';
+
+                return $data;
+            })
+            ->all();
+    }
+
     /**
      * Halaman katalog produk.
      */
@@ -17,13 +41,24 @@ class ProductController extends Controller
     }
 
     /**
-     * Halaman galeri koleksi (pajangan / pameran).
+     * Halaman galeri.
+     * Galeri menggunakan produk yang sama dengan katalog,
+     * bukan lagi mengambil gallery.php.
      */
-    public function gallery()
+   public function gallery()
     {
-        return view('gallery', [ // sesuaikan dengan lokasi file blade galeri
-            'displayProducts' => $this->loadProducts('gallery.php'),
-        ]);
+        $selectedGallery = [
+            'siwa-sradha',
+            'boma-embas',
+            'sutasoma',
+        ];
+
+        $displayProducts = collect($this->loadProducts())
+            ->whereIn('slug', $selectedGallery)
+            ->values()
+            ->all();
+
+    return view('gallery', compact('displayProducts'));
     }
 
     /**
@@ -38,26 +73,45 @@ class ProductController extends Controller
         abort_if(!$product, 404);
 
         $relatedProducts = collect($allProducts)
-            ->reject(fn ($item) => ($item['slug'] ?? '') === $product['slug'])
-            ->unique('slug')
+            ->filter(fn ($item) =>
+                $item['slug'] !== $product['slug']
+                && $item['category_slug'] === $product['category_slug']
+            )
             ->take(3)
+            ->values()
             ->all();
+
+        // Jika produk dalam kategori yang sama kurang dari 3,
+        // lengkapi dengan produk dari kategori lain.
+        if (count($relatedProducts) < 3) {
+            $additionalProducts = collect($allProducts)
+                ->reject(fn ($item) =>
+                    $item['slug'] === $product['slug']
+                    || collect($relatedProducts)->contains('slug', $item['slug'])
+                )
+                ->take(3 - count($relatedProducts));
+
+            $relatedProducts = array_merge(
+                $relatedProducts,
+                $additionalProducts->all()
+            );
+        }
 
         $rawPrice = $product['price'] ?? null;
 
         return view('products.show', array_merge(
             $this->resolveAvailability($product),
             [
-                'slug'            => $slug,
-                'product'         => $product,
+                'slug' => $slug,
+                'product' => $product,
                 'relatedProducts' => $relatedProducts,
-                'allProducts'     => $allProducts,
-                'rawPrice'        => $rawPrice,
-                'formattedPrice'  => $this->formatPrice($rawPrice),
-                'catalogUrl'      => Route::has('products.index')
+                'allProducts' => $allProducts,
+                'rawPrice' => $rawPrice,
+                'formattedPrice' => $this->formatPrice($product),
+                'catalogUrl' => Route::has('products.index')
                     ? route('products.index')
                     : url('/products'),
-                'orderUrl'        => Route::has('orders.create')
+                'orderUrl' => Route::has('orders.create')
                     ? route('orders.create', ['slug' => $product['slug']])
                     : '#',
             ]
@@ -65,53 +119,59 @@ class ProductController extends Controller
     }
 
     /**
-     * Membaca data produk statis dari resources/data/{file}.
-     */
-    private function loadProducts(string $file = 'products.php'): array
-    {
-        $path = resource_path("data/{$file}");
-        $data = file_exists($path) ? require $path : [];
-
-        return $data['products'] ?? [];
-    }
-
-    /**
-     * Menentukan tipe pemesanan dan ketersediaan stok produk.
+     * Menentukan tipe pemesanan dan ketersediaan stok.
      */
     private function resolveAvailability(array $product): array
     {
-        $orderTypeRaw = strtolower(trim($product['order_type'] ?? 'ready_stock'));
-        $isPreOrder   = str_contains($orderTypeRaw, 'pre') || $orderTypeRaw === 'po';
-        $stock        = (int) ($product['stock'] ?? 0);
+        $isPreOrder = $product['order_type'] === 'pre_order';
+        $stock = (int) ($product['stock'] ?? 0);
         $isOutOfStock = !$isPreOrder && $stock <= 0;
 
         return [
-            'orderTypeRaw'      => $orderTypeRaw,
-            'isPreOrder'        => $isPreOrder,
-            'stock'             => $stock,
-            'isOutOfStock'      => $isOutOfStock,
-            'availabilityKey'   => $isOutOfStock ? 'sold' : ($isPreOrder ? 'po' : 'ready'),
+            'orderTypeRaw' => $product['order_type'],
+            'isPreOrder' => $isPreOrder,
+            'stock' => $stock,
+            'isOutOfStock' => $isOutOfStock,
+            'availabilityKey' => $isOutOfStock
+                ? 'sold'
+                : ($isPreOrder ? 'po' : 'ready'),
             'availabilityLabel' => match (true) {
                 $isOutOfStock => 'Stok Habis',
-                $isPreOrder   => 'Pre-Order',
-                default       => "Ready: {$stock} unit",
+                $isPreOrder => 'Pre-Order',
+                default => "Ready: {$stock} unit",
             },
         ];
     }
 
     /**
-     * Memformat harga menjadi "Rp 1.000.000", atau "Hubungi Studio" jika kosong.
+     * Memformat harga tetap atau rentang harga.
      */
-    private function formatPrice(mixed $price): string
+    private function formatPrice(array $product): string
     {
-        if (is_string($price) && trim($price) !== '') {
-            $price = trim($price);
-
-            return str_starts_with($price, 'Rp') ? $price : "Rp {$price}";
+        if ($product['price'] !== null) {
+            return 'Rp ' . number_format(
+                (int) $product['price'],
+                0,
+                ',',
+                '.'
+            );
         }
 
-        if (is_numeric($price) && (float) $price > 0) {
-            return 'Rp ' . number_format((float) $price, 0, ',', '.');
+        if (
+            $product['min_price'] !== null
+            && $product['max_price'] !== null
+        ) {
+            return 'Rp ' . number_format(
+                (int) $product['min_price'],
+                0,
+                ',',
+                '.'
+            ) . ' – Rp ' . number_format(
+                (int) $product['max_price'],
+                0,
+                ',',
+                '.'
+            );
         }
 
         return 'Hubungi Studio';

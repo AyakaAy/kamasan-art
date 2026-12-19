@@ -6,7 +6,7 @@ return [
     'tagline' => 'Preserving the Heritage of Kamasan Painting',
 
     'contact' => [
-        'whatsapp' => '08xxxxxxxxxx',
+        'whatsapp' => config('services.studio.whatsapp', ''),
         'instagram' => '@madekamasan_',
     ],
 

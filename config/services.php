@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'studio' => [
+        'whatsapp' => env('STUDIO_WHATSAPP', ''),
+    ],
+
 ];

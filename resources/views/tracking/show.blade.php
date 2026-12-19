@@ -59,70 +59,73 @@
                 </form>
             </header>
 
-            {{-- Baris Atas: Status Pengerjaan & Status Pembayaran --}}
-            <div class="km-track-top-grid">
-                <article class="km-track-card">
-                    <div class="km-card-meta">
-                        <span class="km-card-kicker">❖ STATUS PENGERJAAN &amp; STUDIO</span>
-                        <span class="km-pill is-gold">{{ $order['status_badge'] }}</span>
-                    </div>
-                    <h2 class="km-card-heading">{{ $order['status_title'] }}</h2>
-                    <p class="km-card-body-text">{{ $order['status_desc'] }}</p>
-                </article>
-
-                <article class="km-track-card">
-                    <div class="km-card-meta">
-                        <span class="km-card-kicker">
-                            ◫ {{ $isReadyStock ? 'STATUS PEMBAYARAN READY STOCK' : 'STATUS PEMBAYARAN BERTAHAP PO' }}
-                        </span>
-                        <span class="km-pill {{ $isReadyStock ? 'is-green' : 'is-gold' }}">
-                            {{ $order['payment_badge'] }}
-                        </span>
-                    </div>
-
-                    <h2 class="km-card-heading">{{ $order['payment_title'] }}</h2>
-
-                    @if($isReadyStock)
-                        {{-- Ready Stock: Langsung 100% Lunas (Skip DP 50%) --}}
-                        <div class="km-ledger">
-                            <div class="km-ledger-row">
-                                <span>Harga Karya ({{ $order['quantity'] }} unit)</span>
-                                <strong>{{ $order['total_price'] }}</strong>
-                            </div>
-                            <div class="km-ledger-row">
-                                <span>Skema Pembayaran</span>
-                                <strong>Langsung 100% Lunas (Tanpa DP 50%)</strong>
-                            </div>
-                            <div class="km-ledger-row is-total">
-                                <span>✓ Total Terbayar ({{ $order['paid_date'] }})</span>
-                                <strong class="km-gold-text">{{ $order['total_price'] }}</strong>
-                            </div>
+                {{-- Baris Atas: Status Pengerjaan & Status Pembayaran --}}
+                <div class="km-track-top-grid">
+                    <article class="km-track-card">
+                        <div class="km-card-meta">
+                            <span class="km-card-kicker">❖ STATUS PENGERJAAN &amp; STUDIO</span>
+                            <span class="km-pill is-gold">{{ $order['status_badge'] }}</span>
                         </div>
-                        <p class="km-ledger-note">
-                            ◈ Karya Ready Stock menggunakan pembayaran penuh 100% tanpa tahapan DP 50% sebelum penyerahan dilakukan.
-                        </p>
-                    @else
-                        {{-- Pre-Order: DP 50% + Pelunasan 50% --}}
-                        <div class="km-ledger">
-                            <div class="km-ledger-row">
-                                <span>Nilai Kontrak Disepakati (100%)</span>
-                                <strong>{{ $order['total_price'] }}</strong>
-                            </div>
-                            <div class="km-ledger-row">
-                                <span>✓ DP 50% Terbayar ({{ $order['paid_date'] }})</span>
-                                <strong>{{ $order['dp_amount'] }}</strong>
-                            </div>
-                            <div class="km-ledger-row is-total">
-                                <span>Sisa Pelunasan 50% (Balance Due)</span>
-                                <strong class="km-gold-text">{{ $order['balance_amount'] }}</strong>
-                            </div>
+
+                        <h2 class="km-card-heading">{{ $order['status_title'] }}</h2>
+                        <p class="km-card-body-text">{{ $order['status_desc'] }}</p>
+                    </article>
+
+                    <article class="km-track-card">
+                        <div class="km-card-meta">
+                            <span class="km-card-kicker">
+                                ◫ {{ $isReadyStock ? 'STATUS PEMBAYARAN READY STOCK' : 'STATUS PEMBAYARAN PRE-ORDER' }}
+                            </span>
+
+                            <span class="km-pill {{ $isReadyStock ? 'is-green' : 'is-gold' }}">
+                                {{ $order['payment_badge'] }}
+                            </span>
                         </div>
-                        <p class="km-ledger-note">
-                            ◈ Sesuai kebijakan studio (PRD 10.6), DP 50% bersifat non-refundable (hangus) sejak pembayaran DP dikonfirmasi.
-                        </p>
-                    @endif
-                </article>
-            </div>
+
+                        <h2 class="km-card-heading">{{ $order['payment_title'] }}</h2>
+
+                @if($isReadyStock)
+                    {{-- Ready Stock --}}
+                    <div class="km-ledger">
+                        <div class="km-ledger-row">
+                            <span>Total Tagihan</span>
+                            <strong>{{ $order['total_price'] }}</strong>
+                        </div>
+                        <div class="km-ledger-row">
+                            <span>Skema Pembayaran</span>
+                            <strong>Pembayaran Penuh 100%</strong>
+                        </div>
+                        <div class="km-ledger-row is-total">
+                            <span>Status Pembayaran</span>
+                            <strong class="km-gold-text">{{ $order['payment_badge'] }}</strong>
+                        </div>
+                    </div>
+                    <p class="km-ledger-note">
+                        ◈ Pesanan Ready Stock menggunakan skema pembayaran penuh 100%.
+                        Status pembayaran akan diperbarui setelah admin studio melakukan verifikasi.
+                    </p>
+                @else
+                    {{-- Pre-Order --}}
+                    <div class="km-ledger">
+                        <div class="km-ledger-row">
+                            <span>Nilai Kontrak Disepakati (100%)</span>
+                            <strong>{{ $order['total_price'] }}</strong>
+                        </div>
+                        <div class="km-ledger-row">
+                            <span>Nominal DP (50%)</span>
+                            <strong>{{ $order['dp_amount'] }}</strong>
+                        </div>
+                        <div class="km-ledger-row is-total">
+                            <span>Sisa Pelunasan</span>
+                            <strong class="km-gold-text">{{ $order['balance_amount'] }}</strong>
+                        </div>
+                    </div>
+                    <p class="km-ledger-note">
+                        ◈ Pre-Order menggunakan skema DP 50% dan pelunasan 50%.
+                        DP bersifat non-refundable setelah pembayaran dikonfirmasi oleh admin studio.
+                    </p>
+                @endif
+
 
             {{-- Baris Utama: Identitas Arsip (Kiri) & Kronologi Timeline (Kanan) --}}
             <div class="km-track-main-grid">

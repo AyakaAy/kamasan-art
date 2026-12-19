@@ -2,167 +2,314 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
 use Illuminate\Http\Request;
 
 class TrackingController extends Controller
 {
-    private function sampleOrders(): array
+    private function statusInfo(string $status): array
     {
-        return [
-            // Simulasi 1: Ready Stock (Langsung 100% Lunas — Skip DP 50%)
-            'KM-20261121-RS1001' => [
-                'code' => 'KM-20261121-RS1001',
-                'type' => 'ready_stock',
-                'type_label' => 'Ready Stock (Langsung 100% Lunas)',
-                'product_name' => 'Lukisan Klasik Bima Swarga',
-                'product_category' => 'PAJANGAN DINDING',
-                'dimensions' => '90 x 60 cm • Kain Belacu Halus',
-                'image' => 'assets/images/products/bima-swarga.webp', 
-                'quantity' => 1,
-                'masked_buyer' => 'I M*** W*****',
-                'created_at' => '20 November 2026',
-                'estimate' => 'Siap Dikirim (Karya Ready Stock)',
-                'delivery_method' => 'Pengiriman Kurir / Ekspedisi',
-                'destination' => 'Denpasar Barat, Bali',
-                'status_badge' => 'Sedang Dikemas',
-                'status_title' => 'Tahap 3 dari 4: Inspeksi Kualitas & Pengemasan Karya',
-                'status_desc' => 'Kurator studio sedang memeriksa kondisi akhir pigmen warna, kelengkapan Sertifikat Keaslian Kamasan, dan pengemasan pelindung.',
-                'payment_badge' => 'Lunas 100% (Tanpa DP)',
-                'payment_title' => 'Pembayaran Penuh 100% Terverifikasi (Lunas)',
-                'total_price' => 'Rp 4.500.000',
-                'dp_amount' => null,
-                'balance_amount' => null,
-                'paid_date' => '21 Nov 2026',
-                'active_step' => 3,
-                'total_steps' => 4,
-                'steps' => [
-                    [
-                        'num' => 1,
-                        'title' => 'Pengajuan Pesanan Ready Stock Diterima',
-                        'time' => '20 Nov 2026 • 10:15 WITA',
-                        'desc' => 'Formulir pemesanan 1 unit Lukisan Klasik Bima Swarga diterima studio. Kode pelacakan unik diterbitkan.',
-                        'state' => 'completed',
-                    ],
-                    [
-                        'num' => 2,
-                        'title' => 'Konfirmasi Stok & Pelunasan Penuh 100% (Skip DP 50%)',
-                        'time' => '21 Nov 2026 • 14:20 WITA',
-                        'desc' => 'Transfer pembayaran penuh Rp 4.500.000 diverifikasi manual oleh admin studio tanpa melalui tahapan DP 50%.',
-                        'state' => 'completed',
-                    ],
-                    [
-                        'num' => 3,
-                        'title' => 'Inspeksi Kualitas & Pengemasan Karya',
-                        'time' => 'Est. Kirim: 23 Nov 2026',
-                        'desc' => 'Pemeriksaan fisik karya oleh kurator studio, penyegelan sertifikat keaslian Kamasan Klungkung, dan pengemasan aman.',
-                        'note' => 'Dokumentasi foto karya sebelum dikemas dikirimkan ke WhatsApp pemesan.',
-                        'state' => 'active',
-                    ],
-                    [
-                        'num' => 4,
-                        'title' => 'Penyerahan / Pengiriman Karya Selesai',
-                        'time' => 'Tahap Berikutnya',
-                        'desc' => 'Karya diserahkan melalui Pengiriman Kurir / Ekspedisi menuju area tujuan.',
-                        'state' => 'upcoming',
-                    ],
-                ],
+        return match ($status) {
+            'pending_confirmation' => [
+                'label' => 'Menunggu Konfirmasi',
+                'title' => 'Pesanan Menunggu Konfirmasi Studio',
+                'description' => 'Pengajuan pesanan telah diterima dan sedang menunggu pemeriksaan admin.',
             ],
+            'confirmed' => [
+                'label' => 'Pesanan Dikonfirmasi',
+                'title' => 'Pesanan Telah Dikonfirmasi',
+                'description' => 'Admin studio telah mengonfirmasi pesanan.',
+            ],
+            'processing' => [
+                'label' => 'Sedang Diproses',
+                'title' => 'Pesanan Sedang Diproses',
+                'description' => 'Pesanan sedang ditangani oleh studio Kamasan.',
+            ],
+            'shipped' => [
+                'label' => 'Dalam Pengiriman',
+                'title' => 'Pesanan Telah Diserahkan',
+                'description' => 'Pesanan telah memasuki tahap pengiriman atau penyerahan.',
+            ],
+            'completed' => [
+                'label' => 'Selesai',
+                'title' => 'Pesanan Telah Selesai',
+                'description' => 'Pesanan telah selesai diserahkan kepada pelanggan.',
+            ],
+            'cancelled' => [
+                'label' => 'Dibatalkan',
+                'title' => 'Pesanan Dibatalkan',
+                'description' => 'Pesanan ini telah dibatalkan oleh studio.',
+            ],
+            default => [
+                'label' => 'Status Tidak Diketahui',
+                'title' => 'Status Pesanan',
+                'description' => 'Informasi status pesanan belum tersedia.',
+            ],
+        };
+    }
 
-            // Simulasi 2: Pre-Order (Bertahap DP 50% & Sisa Pelunasan 50%)
-            'KM-20261121-PO7741' => [
-                'code' => 'KM-20261121-PO7741',
-                'type' => 'pre_order',
-                'type_label' => 'Pre-Order Kustom (PO Sangging)',
-                'product_name' => 'Ider - Ider Bale Gede ',
-                'product_category' => 'PO MAHAKARYA SANGGING',
-                'dimensions' => '320 x 180 cm • Kain Blacu Tebal & Prada Emas',
-                'image' => 'assets/images/products/ider-ider.webp', 
-                'quantity' => 1,
-                'masked_buyer' => 'I** B**** O**',
-                'created_at' => '28 Oktober 2026',
-                'estimate' => '45 Hari Kerja (Est. 15 Des 2026)',
-                'delivery_method' => 'Antar Langsung & Pemasangan Studio',
-                'destination' => 'Kawasan Sanur, Denpasar Selatan',
-                'status_badge' => 'Sedang Dikerjakan',
-                'status_title' => 'Tahap 4 dari 6: Pengerjaan Mahakarya oleh Sangging',
-                'status_desc' => 'Empu lukis Kamasan sedang menggoreskan narasi wayang menggunakan pigmen batu alami tradisional dan sentuhan prada emas.',
-                'payment_badge' => 'DP Lunas / Menunggu Pelunasan',
-                'payment_title' => 'DP 50% Terverifikasi • Menunggu Pelunasan (Balance Due)',
-                'total_price' => 'Rp 28.500.000',
-                'dp_amount' => 'Rp 14.250.000',
-                'balance_amount' => 'Rp 14.250.000',
-                'paid_date' => '30 Okt 2026',
-                'active_step' => 4,
-                'total_steps' => 6,
-                'steps' => [
-                    [
-                        'num' => 1,
-                        'title' => 'Pengajuan & Konsultasi Spesifikasi',
-                        'time' => '28 Okt 2026 • 10:15 WITA',
-                        'desc' => 'Formulir kustomisasi diterima studio. Kurator meneliti dimensi ruang plafon dan kecocokan ornamen klasik.',
-                        'state' => 'completed',
-                    ],
-                    [
-                        'num' => 2,
-                        'title' => 'Kesepakatan Harga Final & Estimasi via WhatsApp',
-                        'time' => '29 Okt 2026 • 16:00 WITA',
-                        'desc' => 'Diskusi ukuran 3.2m x 1.8m, bahan kain blacu tebal, dan kesepakatan nilai final Rp 28.500.000 disetujui kedua pihak.',
-                        'state' => 'completed',
-                    ],
-                    [
-                        'num' => 3,
-                        'title' => 'Verifikasi Pembayaran DP 50%',
-                        'time' => '30 Okt 2026 • 14:35 WITA',
-                        'desc' => 'Transfer DP Rp 14.250.000 diverifikasi manual oleh studio. Surat mandat pengerjaan diserahkan ke sangging.',
-                        'state' => 'completed',
-                    ],
-                    [
-                        'num' => 4,
-                        'title' => 'Pengerjaan Mahakarya oleh Empu Sangging',
-                        'time' => 'Est. Selesai: 15 Des 2026',
-                        'desc' => 'Proses penggoresan narasi Ramayana & Sutasoma, pewarnaan pigmen mineral oker alami, serta penempelan prada emas asli.',
-                        'note' => 'Dokumentasi progres berkala dikirim ke WhatsApp kolektor.',
-                        'state' => 'active',
-                    ],
-                    [
-                        'num' => 5,
-                        'title' => 'Pelunasan 50% (Sisa Pembayaran)',
-                        'time' => 'Tahap Berikutnya',
-                        'desc' => 'Ditagihkan sesudah karya selesai difoto secara menyeluruh dan dikonfirmasi sebelum penyerahan (Rp 14.250.000).',
-                        'state' => 'upcoming',
-                    ],
-                    [
-                        'num' => 6,
-                        'title' => 'Pengantaran & Pemasangan Langsung di Lokasi',
-                        'time' => 'Tahap Berikutnya',
-                        'desc' => 'Pemasangan di lokasi oleh tim studio Kamasan, penandatanganan berita acara serah terima, dan penyerahan sertifikat keaslian karya.',
-                        'state' => 'upcoming',
-                    ],
-                ],
+    private function paymentInfo(string $status): array
+    {
+        return match ($status) {
+            'pending' => [
+                'badge' => 'Menunggu Pembayaran',
+                'title' => 'Pembayaran Belum Terverifikasi',
             ],
+            'partially_paid' => [
+                'badge' => 'Pembayaran Sebagian',
+                'title' => 'Pembayaran Sebagian Telah Dicatat',
+            ],
+            'paid' => [
+                'badge' => 'Lunas',
+                'title' => 'Pembayaran Telah Lunas',
+            ],
+            'rejected' => [
+                'badge' => 'Pembayaran Ditolak',
+                'title' => 'Pembayaran Belum Dapat Diverifikasi',
+            ],
+            'refunded' => [
+                'badge' => 'Dana Dikembalikan',
+                'title' => 'Pembayaran Telah Dikembalikan',
+            ],
+            default => [
+                'badge' => 'Status Pembayaran',
+                'title' => 'Informasi Pembayaran',
+            ],
+        };
+    }
+
+    private function maskName(string $name): string
+    {
+        return collect(preg_split('/\s+/', trim($name)))
+            ->filter()
+            ->map(function ($word) {
+                $firstLetter = mb_substr($word, 0, 1);
+                $remainingLength = mb_strlen($word) - 1;
+
+                return $firstLetter . str_repeat(
+                    '*',
+                    max(2, $remainingLength)
+                );
+            })
+            ->implode(' ');
+    }
+
+    private function formatPrice(?int $price): string
+    {
+        if ($price === null) {
+            return 'Menunggu Kesepakatan Harga';
+        }
+
+        return 'Rp ' . number_format($price, 0, ',', '.');
+    }
+
+    private function buildTimeline(Order $order): array
+    {
+        $statusLabels = [
+            'pending_confirmation' => 'Pengajuan Pesanan Diterima',
+            'confirmed' => 'Konfirmasi Pesanan',
+            'processing' => 'Proses Pengerjaan Pesanan',
+            'shipped' => 'Penyerahan / Pengiriman Pesanan',
+            'completed' => 'Pesanan Selesai',
+            'cancelled' => 'Pesanan Dibatalkan',
+        ];
+
+        $statusDescriptions = [
+            'pending_confirmation' => 'Pengajuan pesanan telah diterima oleh studio.',
+            'confirmed' => 'Pesanan telah dikonfirmasi oleh admin studio.',
+            'processing' => 'Pesanan sedang ditangani oleh studio.',
+            'shipped' => 'Pesanan telah diserahkan atau dikirim.',
+            'completed' => 'Pesanan telah selesai.',
+            'cancelled' => 'Pesanan telah dibatalkan.',
+        ];
+
+        $steps = [];
+
+        $steps[] = [
+            'num' => 1,
+            'title' => 'Pengajuan Pesanan Diterima',
+            'time' => $order->created_at?->copy()
+                            ->setTimezone('Asia/Makassar')
+                            ->format('d M Y H:i') ?? '-',
+            'desc' => 'Pengajuan pesanan telah diterima dan kode pelacakan diterbitkan.',
+            'state' => 'completed',
+        ];
+
+        $histories = $order->statusHistories()
+            ->orderBy('created_at')
+            ->get();
+
+        foreach ($histories as $history) {
+            // Status awal sudah diwakili oleh pengajuan pesanan.
+            if (
+                $history->status === 'pending_confirmation'
+                && count($steps) === 1
+            ) {
+                continue;
+            }
+
+            $steps[] = [
+                'num' => count($steps) + 1,
+                'title' => $statusLabels[$history->status] ?? 'Perubahan Status Pesanan',
+                'time' => $history->created_at?->copy()
+                                ->setTimezone('Asia/Makassar')
+                                ->format('d M Y H:i') ?? '-',
+                'desc' => $history->note ?: (
+                    $statusDescriptions[$history->status]
+                    ?? 'Status pesanan diperbarui.'
+                ),
+                'state' => 'completed',
+            ];
+        }
+
+        $lastStep = count($steps) - 1;
+        $lastRecordedTitle = $steps[$lastStep]['title'];
+
+        $currentStatusTitle = $statusLabels[$order->order_status]
+            ?? 'Perubahan Status Pesanan';
+
+        if (
+            $lastRecordedTitle !== $currentStatusTitle
+            && $order->order_status !== 'pending_confirmation'
+        ) {
+            $steps[] = [
+                'num' => count($steps) + 1,
+                'title' => $currentStatusTitle,
+                'time' => 'Waktu perubahan belum tercatat',
+                'desc' => $statusDescriptions[$order->order_status]
+                    ?? 'Status pesanan diperbarui.',
+                'state' => 'active',
+            ];
+        } else {
+            $lastStep = count($steps) - 1;
+            $steps[$lastStep]['state'] = 'active';
+        }
+
+        return $steps;
+    }
+
+    private function prepareOrder(Order $order): array
+    {
+        $product = $order->product;
+        $category = $product?->category;
+
+        $isReadyStock = $order->order_type === 'ready_stock';
+
+        $status = $this->statusInfo($order->order_status);
+        $payment = $this->paymentInfo($order->payment_status);
+
+        $totalAmount = $order->total_amount;
+        $dpAmount = (int) $order->dp_amount;
+
+        $balanceAmount = $totalAmount !== null
+            ? max(0, $totalAmount - $dpAmount)
+            : null;
+
+        $shippingLabels = [
+            'pickup' => 'Pengambilan Langsung di Studio',
+            'courier' => 'Pengiriman Kurir / Ekspedisi',
+            'studio_delivery' => 'Antar Langsung oleh Studio',
+        ];
+
+        $destination = $order->shipping_method === 'pickup'
+            ? 'Studio Made Kamasan, Klungkung'
+            : collect([
+                $order->district_name,
+                $order->regency_name,
+                $order->province_name,
+            ])->filter()->implode(', ');
+
+        if ($destination === '') {
+            $destination = 'Informasi tujuan belum tersedia';
+        }
+
+        $steps = $this->buildTimeline($order);
+
+        $latestHistory = $order->statusHistories()
+            ->latest('created_at')
+            ->first();
+
+        return [
+            'code' => $order->order_code,
+            'type' => $order->order_type,
+
+            'type_label' => $isReadyStock
+                ? 'Ready Stock (Pembayaran Penuh)'
+                : 'Pre-Order Kustom',
+
+            'product_name' => $order->product_name,
+            'product_category' => $category?->name ?? 'Kategori Tidak Tersedia',
+            'dimensions' => collect([
+                $product?->size,
+                $product?->material,
+            ])->filter()->implode(' • ') ?: 'Informasi ukuran belum tersedia',
+
+            'image' => $product?->image ?? '',
+
+            'quantity' => $order->quantity,
+            'masked_buyer' => $this->maskName($order->customer_name),
+
+           'created_at' => $order->created_at?->copy()
+                                    ->setTimezone('Asia/Makassar')
+                                    ->format('d M Y') ?? '-',
+
+            'estimate' => 'Estimasi akan dikonfirmasi melalui WhatsApp.',
+
+            'delivery_method' => $shippingLabels[$order->shipping_method]
+                ?? 'Metode penyerahan belum tersedia',
+
+            'destination' => $destination,
+
+            'status_badge' => $status['label'],
+            'status_title' => $status['title'],
+            'status_desc' => $latestHistory?->note
+                ?: $status['description'],
+
+            'payment_badge' => $payment['badge'],
+            'payment_title' => $payment['title'],
+
+            'total_price' => $this->formatPrice($totalAmount),
+            'dp_amount' => $dpAmount > 0
+                ? $this->formatPrice($dpAmount)
+                : 'Belum ada DP yang tercatat',
+
+            'balance_amount' => $balanceAmount !== null
+                ? $this->formatPrice($balanceAmount)
+                : 'Menunggu Kesepakatan Harga',
+
+            'paid_date' => 'Tanggal verifikasi belum tersedia',
+
+            'active_step' => count($steps),
+            'total_steps' => count($steps),
+            'steps' => $steps,
         ];
     }
 
     public function index()
     {
-        return view('tracking.index', [
-            'samples' => $this->sampleOrders(),
-        ]);
+        return view('tracking.index');
     }
 
     public function show(Request $request)
     {
         $code = strtoupper(trim((string) $request->query('code', '')));
-        $orders = $this->sampleOrders();
 
-        if ($code === '' || ! isset($orders[$code])) {
+        if ($code === '') {
+            return redirect()->route('tracking.index');
+        }
+
+        $order = Order::with(['product.category'])
+            ->where('order_code', $code)
+            ->first();
+
+        if (!$order) {
             return redirect()
                 ->route('tracking.index')
                 ->with('not_found_code', $code);
         }
 
         return view('tracking.show', [
-            'order' => $orders[$code],
+            'order' => $this->prepareOrder($order),
         ]);
     }
 }
