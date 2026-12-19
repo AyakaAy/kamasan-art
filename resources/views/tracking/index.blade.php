@@ -61,41 +61,6 @@
                 </div>
             @endif
 
-            {{-- Pilihan Simulasi Cepat (Ready Stock 100% Lunas vs PO DP 50%) --}}
-            <div class="km-track-samples">
-                <div class="km-samples-head">
-                    <span class="km-card-kicker">◈ SIMULASI KODE PELACAKAN (TANPA DATABASE)</span>
-                    <h2>Pilih Contoh Kode untuk Melihat Detail Tracking</h2>
-                </div>
-
-                <div class="km-samples-grid">
-                    <article class="km-sample-card">
-                        <div class="km-sample-top">
-                            <span class="km-pill is-green">Ready Stock • Langsung 100% Lunas</span>
-                            <code>KM-20261121-RS1001</code>
-                        </div>
-                        <h3>Lukisan Klasik Bima Swarga</h3>
-                        <p>Skema pembayaran penuh 100% tanpa tahapan DP 50% (4 tahap kronologi).</p>
-                        <a href="{{ route('tracking.show', ['code' => 'KM-20261121-RS1001']) }}" class="km-sample-link">
-                            Buka Detail Tracking Ready Stock &rarr;
-                        </a>
-                    </article>
-
-                    <article class="km-sample-card">
-                        <div class="km-sample-top">
-                            <span class="km-pill is-gold">Pre-Order • Bertahap DP 50%</span>
-                            <code>KM-20261121-PO7741</code>
-                        </div>
-                        <h3>Ider - Ider Bale Gede: Ramayana</h3>
-                        <p>Skema pembayaran DP 50% terverifikasi dan sisa pelunasan 50% (6 tahap kronologi).</p>
-                        <a href="{{ route('tracking.show', ['code' => 'KM-20261121-PO7741']) }}" class="km-sample-link">
-                            Buka Detail Tracking Pre-Order &rarr;
-                        </a>
-                    </article>
-                </div>
-            </div>
-
-        </div>
     </main>
 
     @include('layouts.footer')

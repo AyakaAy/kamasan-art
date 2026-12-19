@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -9,6 +8,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\DashboardController;
 
 // ==================================================
 // HALAMAN INFORMASI PUBLIK (HomeController)
@@ -21,9 +21,6 @@ Route::get('/home', [HomeController::class, 'index']);
 
 Route::get('/about', [HomeController::class, 'about'])
     ->name('about');
-
-Route::get('/galeri', [HomeController::class, 'gallery'])
-    ->name('gallery');
 
 Route::get('/contact', [HomeController::class, 'contact'])
     ->name('contact');
@@ -76,12 +73,16 @@ Route::get('/tracking/detail', [TrackingController::class, 'show'])
 
 
 // ==================================================
-// LOGIN ADMIN
+// ADMIN DASHBOARD
 // ==================================================
 
-Route::view('/admin/login', 'admin.login')
-    ->name('admin.login');
-
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+    });
 
 // ==================================================
 // API WILAYAH INDONESIA

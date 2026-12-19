@@ -2,47 +2,34 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class OrderController extends Controller
 {
     /**
-     * Mengambil data katalog statis dari resources/data/products.php.
+     * Mengambil produk dari database untuk formulir pemesanan.
      */
     private function findProductBySlug(string $slug): array
     {
-        $products = file_exists(resource_path('data/products.php'))
-            ? require resource_path('data/products.php')
-            : [];
+        $product = Product::with('category')
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
 
-        foreach (($products['products'] ?? []) as $item) {
-            if (($item['slug'] ?? '') === $slug) {
-                return $item;
-            }
-        }
+        $data = $product->toArray();
+        $data['category'] = $product->category?->name ?? 'Koleksi';
 
-        // Fallback contoh jika slug tidak ditemukan.
-        $isPo = str_contains(strtolower($slug), 'po')
-            || str_contains(strtolower($slug), 'plafon');
-
-        return [
-            'slug' => $slug,
-            'name' => Str::headline($slug),
-            'category' => $isPo ? 'Dekorasi Plafon' : 'Pajangan Dinding',
-            'order_type' => $isPo ? 'pre_order' : 'ready_stock',
-            'price' => $isPo ? 12000000 : 4500000,
-            'stock' => $isPo ? null : 3,
-            'dimensions' => '90 x 60 cm',
-            'material' => 'Kain Blacu & Pigmen Alam',
-            'image' => 'assets/images/products/bima-swarga.jpg',
-        ];
+        return $data;
     }
 
-    /**
-     * Menampilkan formulir pemesanan.
-     */
+/**
+ * Menampilkan formulir pemesanan.
+ */
     public function create(string $slug)
     {
         $site = file_exists(resource_path('data/site.php'))
@@ -51,15 +38,19 @@ class OrderController extends Controller
 
         $product = $this->findProductBySlug($slug);
 
-        // Informasi produk.
+        abort_if(
+            $product['order_type'] === 'ready_stock'
+                && (int) $product['stock'] <= 0,
+            404
+        );
+
+        // Informasi produk untuk tampilan formulir.
         $productName = $product['name'] ?? 'Karya Kamasan';
         $productImage = $product['image'] ?? null;
         $productCategory = $product['category'] ?? 'Karya Seni Kamasan';
-        $productSize = $product['size']
-            ?? $product['dimensions']
-            ?? '-';
+        $productSize = $product['size'] ?? '-';
 
-        // Menentukan jenis pesanan.
+        // Normalisasi jenis pesanan.
         $orderType = strtolower(str_replace(
             [' ', '-'],
             '_',
@@ -68,7 +59,8 @@ class OrderController extends Controller
 
         $isPreOrder = $orderType === 'pre_order';
 
-        // Harga Pre-Order ditentukan melalui konsultasi.
+        // Ready Stock memakai harga database.
+        // Pre-Order menunggu kesepakatan harga.
         $unitPrice = $isPreOrder
             ? 0
             : (float) ($product['price'] ?? 0);
@@ -87,268 +79,273 @@ class OrderController extends Controller
     }
 
     /**
-     * Memproses pengajuan pemesanan.
+     * Menyimpan pesanan ke database.
      */
     public function store(Request $request, string $slug)
     {
-        $product = $this->findProductBySlug($slug);
-        $isReadyStock = ($product['order_type'] ?? 'ready_stock') === 'ready_stock';
+        $needsDeliveryAddress = in_array(
+            $request->input('preferred_delivery_method'),
+            ['courier', 'studio_delivery'],
+            true
+        );
 
         $validated = $request->validate([
-            'province' => [
-                Rule::requiredIf(fn () => in_array(
-                    $request->input('preferred_delivery_method'),
-                    ['courier', 'studio_delivery'],
-                    true
-                )),
-                'nullable',
-                'string',
-            ],
-
-            'province_name' => ['nullable', 'string', 'max:100'],
-            'regency' => ['nullable', 'string'],
-            'regency_name' => ['nullable', 'string', 'max:100'],
-            'district' => ['nullable', 'string'],
-            'district_name' => ['nullable', 'string', 'max:100'],
-            'village' => ['nullable', 'string'],
-            'village_name' => ['nullable', 'string', 'max:100'],
-
             'buyer_name' => ['required', 'string', 'max:120'],
             'buyer_whatsapp' => [
                 'required',
                 'string',
                 'regex:/^[0-9+\-\s()]{8,22}$/',
             ],
-
             'quantity' => ['required', 'integer', 'min:1'],
-
             'preferred_delivery_method' => [
                 'required',
                 Rule::in(['pickup', 'courier', 'studio_delivery']),
             ],
 
+            'province' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'province_name' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'regency' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'regency_name' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'district' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'district_name' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'village' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
+            'village_name' => [
+                Rule::requiredIf($needsDeliveryAddress),
+                'nullable',
+                'string',
+                'max:100',
+            ],
             'address' => [
-                Rule::requiredIf(fn () => in_array(
-                    $request->input('preferred_delivery_method'),
-                    ['courier', 'studio_delivery'],
-                    true
-                )),
+                Rule::requiredIf($needsDeliveryAddress),
                 'nullable',
                 'string',
                 'max:500',
             ],
-
             'notes' => ['nullable', 'string', 'max:1000'],
         ], [
             'buyer_whatsapp.regex' => 'Format nomor WhatsApp tidak valid.',
-            'address.required' => 'Alamat pengiriman wajib diisi untuk metode kurir atau pengantaran studio.',
+            'province.required' => 'Provinsi wajib dipilih.',
+            'province_name.required' => 'Nama provinsi wajib diisi.',
+            'regency.required' => 'Kabupaten/kota wajib dipilih.',
+            'regency_name.required' => 'Nama kabupaten/kota wajib diisi.',
+            'district.required' => 'Kecamatan wajib dipilih.',
+            'district_name.required' => 'Nama kecamatan wajib diisi.',
+            'village.required' => 'Desa/kelurahan wajib dipilih.',
+            'village_name.required' => 'Nama desa/kelurahan wajib diisi.',
+            'address.required' => 'Alamat lengkap wajib diisi.',
         ]);
 
-        // Generate kode unik.
-        $trackingCode = 'KM-' . now()->format('Ymd') . '-' . Str::upper(Str::random(8));
-
         $quantity = (int) $validated['quantity'];
-        $unitPrice = (float) ($product['price'] ?? $product['base_price'] ?? 0);
-        $totalPrice = $isReadyStock ? ($unitPrice * $quantity) : null;
 
-        // Timeline Ready Stock.
-        if ($isReadyStock) {
-            $steps = [
-                [
-                    'number' => 1,
-                    'title' => 'Pengajuan Pesanan Ready Stock Diterima',
-                    'description' => "Formulir pemesanan {$quantity} unit \"{$product['name']}\" diterima studio. Kode pelacakan diterbitkan.",
-                    'timestamp' => now()->translatedFormat('d M Y • H:i') . ' WITA',
-                    'state' => 'completed',
-                    'note' => null,
-                ],
-                [
-                    'number' => 2,
-                    'title' => 'Konfirmasi Stok & Pelunasan Penuh 100% (Tanpa DP)',
-                    'description' => 'Menunggu konfirmasi ketersediaan stok serta verifikasi transfer pembayaran penuh 100% (skip tahapan DP 50%).',
-                    'timestamp' => null,
-                    'state' => 'active',
-                    'note' => 'Silakan lanjutkan konfirmasi & transfer 100% melalui WhatsApp studio.',
-                ],
-                [
-                    'number' => 3,
-                    'title' => 'Inspeksi Kualitas & Pengemasan Karya',
-                    'description' => 'Kurator memeriksa kondisi fisik karya, melampirkan sertifikat keaslian Kamasan, dan menyiapkan kemasan.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-                [
-                    'number' => 4,
-                    'title' => 'Penyerahan / Pengiriman Karya Selesai',
-                    'description' => 'Karya diserahkan sesuai metode penyerahan yang disepakati.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-            ];
+        $order = DB::transaction(function () use (
+            $slug,
+            $validated,
+            $quantity,
+            $needsDeliveryAddress
+        ) {
+            $product = Product::where('slug', $slug)
+                ->where('is_active', true)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-            $studioTitle = 'Tahap 2 dari 4: Menunggu Konfirmasi & Pelunasan 100%';
-            $studioDesc = 'Pengajuan Anda telah tercatat. Admin studio akan mengonfirmasi detail penyerahan dan instruksi pembayaran penuh 100% (tanpa DP) via WhatsApp.';
-        } else {
-            // Timeline Pre-Order.
-            $steps = [
-                [
-                    'number' => 1,
-                    'title' => 'Pengajuan & Konsultasi Spesifikasi',
-                    'description' => 'Formulir pemesanan Pre-Order diterima studio. Kurator meneliti spesifikasi karya yang diajukan.',
-                    'timestamp' => now()->translatedFormat('d M Y • H:i') . ' WITA',
-                    'state' => 'completed',
-                    'note' => null,
-                ],
-                [
-                    'number' => 2,
-                    'title' => 'Kesepakatan Harga Final & Estimasi via WhatsApp',
-                    'description' => 'Diskusi detail ukuran, bahan, estimasi waktu pengerjaan, dan penetapan nilai kontrak final bersama kurator studio.',
-                    'timestamp' => null,
-                    'state' => 'active',
-                    'note' => 'Tim kurator akan segera menghubungi WhatsApp Anda untuk menyepakati harga final.',
-                ],
-                [
-                    'number' => 3,
-                    'title' => 'Verifikasi Pembayaran DP 50%',
-                    'description' => 'Transfer DP 50% dari harga kontrak yang disepakati sebagai tanda dimulainya pengerjaan.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-                [
-                    'number' => 4,
-                    'title' => 'Pengerjaan Mahakarya oleh Sangging Kamasan',
-                    'description' => 'Proses sketsa wayang klasik, pewarnaan pigmen batu alam, dan penerapan prada emas.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-                [
-                    'number' => 5,
-                    'title' => 'Pelunasan 50% (Sisa Pembayaran)',
-                    'description' => 'Pelunasan sisa 50% dilakukan setelah karya selesai dan dikonfirmasi sebelum penyerahan.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-                [
-                    'number' => 6,
-                    'title' => 'Pengantaran & Penyerahan Karya di Lokasi',
-                    'description' => 'Penyerahan karya beserta Sertifikat Keaslian Kamasan.',
-                    'timestamp' => null,
-                    'state' => 'upcoming',
-                    'note' => null,
-                ],
-            ];
+            $isReadyStock = $product->order_type === 'ready_stock';
 
-            $studioTitle = 'Tahap 2 dari 6: Kesepakatan Harga Final & Estimasi via WhatsApp';
-            $studioDesc = 'Formulir Pre-Order telah diterima. Kurator studio akan mendiskusikan spesifikasi, estimasi waktu pengerjaan, dan harga final sebelum pembayaran DP 50%.';
-        }
+            if ($isReadyStock) {
+                abort_if(
+                    $product->stock < $quantity,
+                    422,
+                    'Stok tidak mencukupi. Silakan periksa kembali jumlah pesanan.'
+                );
+            }
 
-        // Menentukan area pengiriman.
-        $deliveryArea = $validated['preferred_delivery_method'] === 'pickup'
-            ? 'Studio Made Kamasan, Klungkung'
-            : implode(', ', array_filter([
-                $validated['village_name'] ?? null,
-                $validated['district_name'] ?? null,
-                $validated['regency_name'] ?? null,
-                $validated['province_name'] ?? null,
-            ]));
+            $unitPrice = $isReadyStock ? $product->price : null;
 
-        // Simpan pesanan ke session.
-        $sessionOrders = session('kamasan_orders', []);
+            $totalAmount = $isReadyStock
+                ? $unitPrice * $quantity
+                : null;
 
-        $sessionOrders[$trackingCode] = [
-            'tracking_code' => $trackingCode,
-            'product_slug' => $product['slug'],
-            'product_name' => $product['name'],
-            'product_category' => $product['category'] ?? 'Karya Kamasan',
-            'product_dimensions' => $product['size'] ?? $product['dimensions'] ?? null,
-            'product_image' => $product['image'] ?? 'assets/images/products/bima-swarga.jpg',
-            'order_type' => $isReadyStock ? 'ready_stock' : 'pre_order',
-            'quantity' => $quantity,
-            'buyer_name' => $validated['buyer_name'],
-            'delivery_method' => $validated['preferred_delivery_method'],
-            'delivery_area' => $deliveryArea,
-            'created_at' => now()->translatedFormat('d F Y'),
-            'agreed_estimate' => $isReadyStock
-                ? 'Siap Dikemas Setelah Pelunasan 100%'
-                : 'Menunggu Kesepakatan via WA',
-            'order_status' => 'pending_confirmation',
-            'payment_status' => $isReadyStock ? 'unpaid' : 'dp_unpaid',
-            'total_price' => $totalPrice,
-            'dp_amount' => null,
-            'balance_amount' => null,
-            'dp_verified_at' => null,
-            'paid_at' => null,
-            'studio_status_title' => $studioTitle,
-            'studio_status_desc' => $studioDesc,
-            'steps' => $steps,
-        ];
+            do {
+                $trackingCode = 'KM-' . now()->format('Ymd')
+                    . '-' . Str::upper(Str::random(8));
+            } while (Order::where('order_code', $trackingCode)->exists());
 
-        session(['kamasan_orders' => $sessionOrders]);
+            $addressDetail = null;
+
+            if ($needsDeliveryAddress) {
+                $addressDetail = implode(', ', array_filter([
+                    $validated['village_name'] ?? null,
+                    $validated['address'] ?? null,
+                ]));
+            }
+
+            $order = Order::create([
+                'product_id' => $product->id,
+                'order_code' => $trackingCode,
+                'product_name' => $product->name,
+                'customer_name' => $validated['buyer_name'],
+                'whatsapp' => $validated['buyer_whatsapp'],
+
+                'province_code' => $needsDeliveryAddress
+                    ? $validated['province']
+                    : null,
+                'province_name' => $needsDeliveryAddress
+                    ? $validated['province_name']
+                    : null,
+                'regency_code' => $needsDeliveryAddress
+                    ? $validated['regency']
+                    : null,
+                'regency_name' => $needsDeliveryAddress
+                    ? $validated['regency_name']
+                    : null,
+                'district_code' => $needsDeliveryAddress
+                    ? $validated['district']
+                    : null,
+                'district_name' => $needsDeliveryAddress
+                    ? $validated['district_name']
+                    : null,
+                'address_detail' => $addressDetail,
+
+                'quantity' => $quantity,
+                'unit_price' => $unitPrice,
+                'order_type' => $product->order_type,
+                'shipping_method' => $validated['preferred_delivery_method'],
+                'shipping_cost' => 0,
+                'notes' => $validated['notes'] ?? null,
+
+                'payment_status' => 'pending',
+                'order_status' => 'pending_confirmation',
+                'dp_amount' => 0,
+                'total_amount' => $totalAmount,
+            ]);
+
+            $order->statusHistories()->create([
+                'status' => 'pending_confirmation',
+                'note' => 'Pesanan diterima dan menunggu konfirmasi studio.',
+            ]);
+
+            // Stok belum dikurangi saat pelanggan mengajukan pesanan.
+            return $order;
+        });
 
         return redirect()->route('orders.success', [
-            'trackingCode' => $trackingCode,
+            'trackingCode' => $order->order_code,
         ]);
     }
 
+    /**
+     * Menampilkan ringkasan pesanan yang berhasil dibuat.
+     */
+    public function success(string $trackingCode)
+    {
+        $site = file_exists(resource_path('data/site.php'))
+            ? require resource_path('data/site.php')
+            : [];
 
- //Menampilkan halaman keberhasilan pemesanan.
- 
-public function success(string $trackingCode)
-{
-    $site = file_exists(resource_path('data/site.php'))
-        ? require resource_path('data/site.php')
-        : [];
+        $order = Order::with('product.category')
+            ->where('order_code', strtoupper(trim($trackingCode)))
+            ->firstOrFail();
 
-    $code = strtoupper(trim($trackingCode));
+        $deliveryLabels = [
+            'pickup' => 'Ambil di Studio',
+            'courier' => 'Kurir',
+            'studio_delivery' => 'Pengantaran Studio',
+        ];
 
-    $sessionOrders = session('kamasan_orders', []);
+        $deliveryMethod = $order->shipping_method;
+        $deliveryLabel = $deliveryLabels[$deliveryMethod] ?? $deliveryMethod;
 
-    $staticOrders = file_exists(resource_path('data/orders.php'))
-        ? require resource_path('data/orders.php')
-        : [];
+        $deliveryArea = $deliveryMethod === 'pickup'
+            ? 'Studio Made Kamasan, Klungkung'
+            : implode(', ', array_filter([
+                $order->district_name,
+                $order->regency_name,
+                $order->province_name,
+            ]));
 
-    // Mengambil data pesanan berdasarkan kode pelacakan.
-    $order = $sessionOrders[$code] ?? $staticOrders[$code] ?? abort(404);
+        $trackingCode = $order->order_code;
+        $productName = $order->product_name;
+        $buyerName = $order->customer_name;
+        $quantity = $order->quantity;
+        $orderStatus = 'Menunggu Konfirmasi';
+        $totalPrice = $order->total_amount;
 
-    // Menyiapkan informasi pesanan.
-    $trackingCode = $order['tracking_code'] ?? '-';
-    $productName = $order['product_name'] ?? 'Karya Kamasan';
-    $buyerName = $order['buyer_name'] ?? '-';
-    $quantity = $order['quantity'] ?? 1;
-    $deliveryMethod = $order['delivery_method'] ?? '-';
-    $deliveryArea = $order['delivery_area'] ?? '-';
-    $orderStatus = $order['order_status'] ?? 'Menunggu Konfirmasi';
-    $totalPrice = $order['total_price'] ?? null;
-    $steps = $order['steps'] ?? [];
+        $isReadyStock = $order->order_type === 'ready_stock';
 
-    // Label metode pengiriman.
-    $deliveryLabels = [
-        'pickup' => 'Ambil di Studio',
-        'courier' => 'Kurir',
-        'studio_delivery' => 'Pengantaran Studio',
-    ];
+        $steps = [
+            [
+                'number' => 1,
+                'title' => $isReadyStock
+                    ? 'Pengajuan Pesanan Ready Stock Diterima'
+                    : 'Pengajuan & Konsultasi Spesifikasi',
+                'description' => 'Formulir pemesanan diterima oleh studio.',
+                'timestamp' => $order->created_at
+                    ->translatedFormat('d M Y • H:i') . ' WITA',
+                'state' => 'completed',
+                'note' => null,
+            ],
+            [
+                'number' => 2,
+                'title' => $isReadyStock
+                    ? 'Konfirmasi Stok & Pelunasan Penuh 100%'
+                    : 'Kesepakatan Harga Final & Estimasi via WhatsApp',
+                'description' => $isReadyStock
+                    ? 'Menunggu konfirmasi ketersediaan stok dan pembayaran penuh.'
+                    : 'Menunggu kesepakatan spesifikasi, estimasi waktu, dan harga final.',
+                'timestamp' => null,
+                'state' => 'active',
+                'note' => 'Studio akan menghubungi pelanggan melalui WhatsApp.',
+            ],
+        ];
 
-    $deliveryLabel = $deliveryLabels[$deliveryMethod] ?? $deliveryMethod;
-
-    return view('orders.success', compact(
-        'order',
-        'site',
-        'trackingCode',
-        'productName',
-        'buyerName',
-        'quantity',
-        'deliveryMethod',
-        'deliveryArea',
-        'orderStatus',
-        'totalPrice',
-        'steps',
-        'deliveryLabels',
-        'deliveryLabel'
-    ));
-}
+        return view('orders.success', compact(
+            'order',
+            'site',
+            'trackingCode',
+            'productName',
+            'buyerName',
+            'quantity',
+            'deliveryMethod',
+            'deliveryArea',
+            'orderStatus',
+            'totalPrice',
+            'steps',
+            'deliveryLabels',
+            'deliveryLabel'
+        ));
+    }
 }

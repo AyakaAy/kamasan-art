@@ -119,15 +119,57 @@
             </p>
         </div>
 
-        <div class="ka-success-actions">
-            <a href="{{ url('/tracking') }}" class="ka-success-primary">
-                Lacak Pesanan <span>→</span>
-            </a>
+            @php
+                $whatsappNumber = preg_replace(
+                    '/\D/',
+                    '',
+                    $site['contact']['whatsapp'] ?? ''
+                );
 
-            <a href="{{ url('/') }}" class="ka-success-secondary">
-                Kembali ke Beranda
-            </a>
-        </div>
+                $whatsappMessage = implode("\n", [
+                    'Halo KAMASAN ART, saya ingin mengonfirmasi pesanan saya.',
+                    '',
+                    'Kode Pesanan: ' . $trackingCode,
+                    'Nama: ' . $buyerName,
+                    'Produk: ' . $productName,
+                    'Jumlah: ' . $quantity . ' item',
+                    'Metode Penyerahan: ' . $deliveryLabel,
+                    'Area Pengiriman: ' . $deliveryArea,
+                    '',
+                    !is_null($totalPrice)
+                        ? 'Total Pesanan: Rp' . number_format((float) $totalPrice, 0, ',', '.')
+                        : 'Jenis Pesanan: Pre-Order',
+                    '',
+                    !is_null($totalPrice)
+                        ? 'Mohon konfirmasi pesanan dan informasikan langkah pembayaran selanjutnya.'
+                        : 'Mohon informasikan harga final, estimasi pengerjaan, dan ketentuan DP 50%.',
+                    '',
+                    'Terima kasih.'
+                ]);
+            @endphp
+
+            <div class="ka-success-actions">
+
+                @if ($whatsappNumber)
+                    <a
+                        href="https://wa.me/{{ $whatsappNumber }}?text={{ rawurlencode($whatsappMessage) }}"
+                        class="ka-success-primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Konfirmasi via WhatsApp <span>↗</span>
+                    </a>
+                @endif
+
+                <a href="{{ url('/tracking') }}" class="ka-success-primary">
+                    Lacak Pesanan <span>→</span>
+                </a>
+
+                <a href="{{ url('/') }}" class="ka-success-secondary">
+                    Kembali ke Beranda
+                </a>
+
+            </div>
 
         <p class="ka-success-footer">
             Thank you for preserving the heritage of Kamasan Painting.

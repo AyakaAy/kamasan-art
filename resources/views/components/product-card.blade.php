@@ -1,31 +1,61 @@
 @props(['product'])
 
 @php
-    $orderTypeRaw = strtolower(trim($product['order_type'] ?? 'ready_stock'));
-    $isPreOrder = str_contains($orderTypeRaw, 'pre') || $orderTypeRaw === 'po';$stock = (int) ($product['stock'] ?? 0);$isOutOfStock = !$isPreOrder &&$stock <= 0;
+    $orderTypeRaw = $product['order_type'] ?? 'ready_stock';
+    $isPreOrder = $orderTypeRaw === 'pre_order';
 
-    $availabilityKey = $isOutOfStock ? 'sold' : ($isPreOrder ? 'po' : 'ready');
-    $availabilityLabel =$isOutOfStock
+    $stock = (int) ($product['stock'] ?? 0);
+    $isOutOfStock = !$isPreOrder && $stock <= 0;
+
+    $availabilityKey = $isOutOfStock
+        ? 'sold'
+        : ($isPreOrder ? 'po' : 'ready');
+
+    $availabilityLabel = $isOutOfStock
         ? 'Stok Habis'
         : ($isPreOrder ? 'Pre-Order' : "Ready: {$stock} unit");
 
-    $rawPrice =$product['price'] ?? null;
-    if (is_string($rawPrice) && trim($rawPrice) !== '') {
-        $formattedPrice = str_starts_with(trim($rawPrice), 'Rp') ? trim($rawPrice) : 'Rp ' . trim($rawPrice);
-    } elseif (is_numeric($rawPrice) && (float) $rawPrice > 0) {$formattedPrice = 'Rp ' . number_format((float) $rawPrice, 0, ',', '.'); } else {$formattedPrice = 'Hubungi Studio';
+    if ($product['price'] !== null) {
+        $formattedPrice = 'Rp ' . number_format(
+            (int) $product['price'],
+            0,
+            ',',
+            '.'
+        );
+    } elseif (
+        $product['min_price'] !== null
+        && $product['max_price'] !== null
+    ) {
+        $formattedPrice = 'Rp ' . number_format(
+            (int) $product['min_price'],
+            0,
+            ',',
+            '.'
+        ) . ' – Rp ' . number_format(
+            (int) $product['max_price'],
+            0,
+            ',',
+            '.'
+        );
+    } else {
+        $formattedPrice = 'Hubungi Studio';
     }
 
-    $categoryName =$product['category'] ?? 'Koleksi';
-    $categorySlug = \Illuminate\Support\Str::slug($categoryName);
+    $categoryName = $product['category'] ?? 'Koleksi';
+    $categorySlug = $product['category_slug']
+        ?? \Illuminate\Support\Str::slug($categoryName);
 
     $detailUrl = \Illuminate\Support\Facades\Route::has('products.show')
-        ? route('products.show', $product['slug'] ?? 1) : url('/products/' . ($product['slug'] ?? 1));
+        ? route('products.show', ['slug' => $product['slug']])
+        : url('/products/' . $product['slug']);
 @endphp
 
 <div class="col-12 col-md-6 col-lg-4 catalog-product-item"
      data-category="{{ $categorySlug }}"
      data-availability="{{ $availabilityKey }}">
+
     <article class="card kamasan-card h-100 border-0 overflow-hidden {{ $isOutOfStock ? 'kamasan-card--sold' : '' }}">
+
         <div class="position-relative kamasan-card-media overflow-hidden">
             <img src="{{ asset($product['image'] ?? 'assets/images/products/bima-swarga.jpg') }}"
                  alt="{{ $product['name'] ?? 'Karya Kamasan Art' }}"
@@ -47,6 +77,7 @@
             <div>
                 <div class="d-flex justify-content-between align-items-center small kamasan-meta-top mb-2">
                     <span>Ukuran: {{ $product['size'] ?? '-' }}</span>
+
                     <span class="kamasan-gold-accent fw-medium">
                         {{ $product['material'] ?? 'Kamasan Art' }}
                     </span>
@@ -63,7 +94,9 @@
 
             <div class="pt-2 border-top kamasan-divider">
                 <div class="kamasan-price-caption text-uppercase mb-1">
-                    {{ $isPreOrder ? 'Pemesanan Pre-Order' : ($isOutOfStock ? 'Status Ketersediaan' : 'Harga Karya') }}
+                    {{ $isPreOrder
+                        ? 'Estimasi Harga Pre-Order'
+                        : ($isOutOfStock ? 'Status Ketersediaan' : 'Harga Karya') }}
                 </div>
 
                 <div class="kamasan-serif fs-5 fw-medium mb-3 {{ $isOutOfStock ? 'kamasan-muted-text' : ($isPreOrder ? 'kamasan-secondary-gold' : 'kamasan-gold-accent') }}">
