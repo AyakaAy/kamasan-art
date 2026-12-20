@@ -37,11 +37,11 @@ Route::get('/products/{slug}', [ProductController::class, 'show'])
     ->name('products.show');
 
 
-    // ==================================================
+// ==================================================
 // GALLERY (ProductController)
 // ==================================================
 
-    Route::get('/galeri', [ProductController::class, 'gallery'])
+Route::get('/galeri', [ProductController::class, 'gallery'])
     ->name('gallery');
 
 
@@ -80,9 +80,25 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware('auth')
     ->group(function () {
+        // Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        // Orders (Manajemen Pesanan)
+        Route::prefix('orders')->name('orders.')->group(function () {
+            Route::get('/', fn () => view('admin.orders.index'))->name('index');
+            Route::get('/{id}', fn ($id) => view('admin.orders.show', compact('id')))->name('show');
+        });
+
+        // Products (Katalog & Stok)
+        Route::prefix('products')->name('products.')->group(function () {
+            Route::get('/', fn () => view('admin.products.index'))->name('index');
+            Route::get('/create', fn () => view('admin.products.create'))->name('create');
+            Route::get('/{id}', fn ($id) => view('admin.products.show', compact('id')))->name('show');
+            Route::get('/{id}/edit', fn ($id) => view('admin.products.edit', compact('id')))->name('edit');
+        });
     });
+
 
 // ==================================================
 // API WILAYAH INDONESIA
