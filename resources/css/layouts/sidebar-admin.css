@@ -1,0 +1,31 @@
+/* Font utama & judul brand */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.brand-title {
+  font-family: 'Cinzel', serif;
+}
+
+/* Styling item navigasi sidebar */
+.nav-item {
+  color: #C4BBA8;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background-color: #231E18;
+  color: #F2E8D5;
+}
+
+.nav-item.active {
+  background-color: #272017;
+  color: #E2C275;
+  border-left-color: #E2C275;
+}
+
+/* Angka jam agar lebarnya stabil dan tidak goyang tiap detik */
+.clock-text {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}

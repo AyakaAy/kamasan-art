@@ -20,10 +20,11 @@ export default defineConfig({
                 'resources/css/layouts/footer.css',
                 'resources/css/products/kamasan-products.css',
                 'resources/css/tracking/tracking-product.css',
-
+                'resources/css/layouts/sidebar-admin.css',
 
                 // js
                 'resources/js/app.js',
+                'resources/js/admin/sidebar.js',
             ],
             refresh: true,
             fonts: [

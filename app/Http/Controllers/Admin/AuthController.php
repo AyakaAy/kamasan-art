@@ -19,7 +19,7 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
+        $credentials =$request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
@@ -28,8 +28,7 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi studio wajib diisi.',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {$request->session()->regenerate();
 
             return redirect()->intended(route('admin.dashboard'));
         }
@@ -45,9 +44,8 @@ class AuthController extends Controller
     {
         Auth::logout();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request->session()->invalidate();$request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect('/home');
     }
 }
